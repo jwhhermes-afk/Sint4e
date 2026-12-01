@@ -65,6 +65,10 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .cc{font-size:12px;color:var(--acc);min-height:15px;font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
 .seg button{min-height:40px;min-width:40px;padding:0 8px;font-size:13px;background:#232323;border-color:#3a3a3a}
+.seg button.wb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 7px;min-width:46px}
+.seg button.wb svg{display:block;pointer-events:none;opacity:.95}
+.seg button.wb span{font-size:10px;line-height:1;opacity:.85}
+.lab svg{vertical-align:-2px;margin-right:3px;opacity:.9;pointer-events:none}
 .seg button.on{background:var(--ink);color:#111;border-color:var(--ink)}
 .learn .ctl{outline:2px dashed #555}
 .learn .ctl.armed{outline:3px solid var(--hot);background:#2c1408}
@@ -142,11 +146,12 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .tgb{min-height:34px;padding:0 12px;font-size:13px;font-weight:600}
 .tgb.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .fx .grp.off .ctl:not(.tg){opacity:.35}
-.kb{position:relative;display:flex;height:clamp(130px,22vw,190px);margin:0 16px 18px;touch-action:none}
-.kb .w{flex:1;background:linear-gradient(#f4efe3,#e2dccd);border:1px solid #111;border-radius:0 0 6px 6px;position:relative}
-.kb .w i{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:13px Inter,sans-serif;color:#555;font-style:normal}
-.kb .b{position:absolute;top:0;width:calc(100%/15*.62);height:60%;background:linear-gradient(#333,#0c0c0c);border:1px solid #000;border-radius:0 0 4px 4px;z-index:2}
-.kb .on{background:var(--acc)!important}
+.kb{position:relative;display:flex;height:clamp(134px,22vw,196px);margin:0 16px 18px;padding-top:7px;background:#0a0a0c;border-top:3px solid #080809;border-radius:0 0 8px 8px;box-shadow:inset 0 7px 0 var(--felt,#7a1616),0 10px 22px #000b;touch-action:none}
+.kb .w{flex:1;background:linear-gradient(180deg,#e4ded0 0%,#faf7ef 12%,#f1ecdf 82%,#d8d0bf 93%,#b8af9c 100%);border:1px solid #1b1b1c;border-top:0;border-radius:0 0 7px 7px;position:relative;box-shadow:inset 0 5px 7px #0003,inset 0 -4px 0 #9f9684,inset 1px 0 0 #fff9;transition:transform .04s}
+.kb .w i{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:600 12px Inter,sans-serif;color:#555;font-style:normal}
+.kb .b{position:absolute;top:7px;width:calc(100%/15*.62);height:calc(60% - 4px);background:linear-gradient(180deg,#3d3d42 0%,#1c1c20 68%,#0a0a0c 88%,#2b2b30 94%,#050507 100%);border:1px solid #000;border-top:0;border-radius:0 0 5px 5px;z-index:2;box-shadow:2px 4px 6px #000a,inset 1px 0 0 #ffffff22,inset -1px 0 0 #000c,inset 0 -5px 0 #070709;transition:transform .04s}
+.kb .w.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 78%,#000) 0%,var(--acc) 22%,var(--acc) 100%)!important;transform:translateY(2px);box-shadow:inset 0 6px 9px #0005,inset 0 -2px 0 #0004}
+.kb .b.on{background:var(--acc)!important;transform:translateY(2px);box-shadow:1px 2px 3px #0008,inset 0 -2px 0 #0005}
 .hidekb .kb,.hidekb #octDn,.hidekb #octUp,.hidekb #octL,.hidekb .kbl{display:none}
 #kbTog{min-height:36px;font-size:13px;padding:0 10px}
 #kbTog.on,#pickBtn.on,#padDrBtn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
@@ -178,7 +183,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .kbar span{color:#222}
 
 /* Юнона (Juno-106 / Juno-60): ореховые щёчки + графитовая панель, цветные полосы секций, шкалы у фейдеров, LED-дисплей */
-.case.juno{--wood:#5c361e;--panel:#1e2024;--acc:#ff5e36;--accInk:#2a0800;--hot:#ffd04a}
+.case.juno{--wood:#5c361e;--panel:#1e2024;--acc:#ff5e36;--accInk:#2a0800;--hot:#ffd04a;--felt:#2b1714}
 .juno .faceplate{background:linear-gradient(#17181c,#111215);border-bottom:4px solid #e04826;box-shadow:0 3px 0 #2693c4}
 .juno .fp-emb{background:#121317;border:1px solid #444854;color:#ff6a3d}
 .juno .fp-name{color:#f2f3f5}
@@ -203,7 +208,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .juno #panel [data-id=ch] .seg button.on{background:linear-gradient(#ffd670,#f0b335);color:#1f1100}
 
 /* Кристалл (Yamaha DX7 внешне, 4 оператора внутри): шоколадно-бурый корпус, красный LED + зелёный LCD + схема алгоритма, мембранные кнопки */
-.case.fm{--wood:#251c17;--panel:#28221f;--ink:#efe9df;--acc:#42bfa8;--accInk:#04241e}
+.case.fm{--wood:#251c17;--panel:#28221f;--ink:#efe9df;--acc:#42bfa8;--accInk:#04241e;--felt:#2e241f}
 .fm .faceplate{background:linear-gradient(#241e1b,#191513);border-top:2px solid #3ca696;border-bottom:2px solid #3ca696}
 .fm .fp-emb{background:#191513;border:1px solid #48b8a4;color:#48b8a4}
 .fm .fp-name{color:#f4ede1}
@@ -219,7 +224,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .fm #panel .seg button.on{outline:2px solid #ffe9a8;outline-offset:-2px;box-shadow:0 0 8px #ffe9a866;filter:brightness(1.22)}
 
 /* Вихрь (Access Virus): ало-бордовый металлик, чёрные ручки со шкалой, красный OLED-экранчик и кнопки с LED */
-.case.vir{--wood:#2a0407;--panel:#8f1118;--ink:#fff;--dim:#ffd5d5;--acc:#fff;--accInk:#6e080e}
+.case.vir{--wood:#2a0407;--panel:#8f1118;--ink:#fff;--dim:#ffd5d5;--acc:#fff;--accInk:#6e080e;--felt:#5e080e}
 .vir .faceplate{background:linear-gradient(#42060a,#280306);border-bottom:2px solid #c92831}
 .vir .fp-emb{background:#230306;border:1px solid #ff5c66;color:#fff}
 .vir .fp-name{color:#fff}
@@ -242,7 +247,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .vir .top,.vir .kbar{background:#230306}
 
 /* Эфир: полуночный индиго, лунное золото, светящиеся кольца и сапфировые ручки */
-.case.eth{--wood:#1d1838;--panel:#0c1022;--ink:#f4effa;--dim:#a4a6cc;--acc:#f3c669;--accInk:#1c1300;--hot:#b892ff}
+.case.eth{--wood:#1d1838;--panel:#0c1022;--ink:#f4effa;--dim:#a4a6cc;--acc:#f3c669;--accInk:#1c1300;--hot:#b892ff;--felt:#221c4a}
 .eth .faceplate{background:linear-gradient(#121734,#090c1a);border-bottom:1px solid #f3c66955}
 .eth .fp-emb{background:#121735;border:1px solid #f3c66988;color:#f3c669}
 .eth .fp-name{color:#f7e4b2}
@@ -258,7 +263,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .eth .top,.eth .kbar{background:#090c1a}
 
 /* Рык (в духе Roland JP-8000): синий металлик, оранжевые полосы, янтарный дисплей и ручки супер-пилы */
-.case.ryk{--wood:#1a2842;--panel:#101c30;--ink:#eef4ff;--dim:#9ab0d6;--acc:#ff7b24;--accInk:#260c00;--hot:#b6ff2e}
+.case.ryk{--wood:#1a2842;--panel:#101c30;--ink:#eef4ff;--dim:#9ab0d6;--acc:#ff7b24;--accInk:#260c00;--hot:#b6ff2e;--felt:#1a2d4f}
 .ryk .faceplate{background:linear-gradient(#122038,#0b1526);border-bottom:3px solid #ff7b24}
 .ryk .fp-emb{background:#0e192b;border:1px solid #ff7b24;color:#ff8f3d}
 .ryk .fp-name{color:#f0f6ff;letter-spacing:.06em}
@@ -348,7 +353,7 @@ h1 small{display:none}
 #resetBtn{min-height:32px;font-size:12px;padding:0 10px;margin-left:auto;align-self:center;background:#1d1f26;border-color:#383c48;color:#d6dbe8}
 
 /* Кислота (Roland TB-303): шлифованный алюминий, ребристые ручки со шкалой, клавиши шагов с красными LED */
-.case.tb{--wood:#7d7e79;--acc:#ff7a1a;--accInk:#261000;--hot:#ffd34a}
+.case.tb{--wood:#7d7e79;--acc:#ff7a1a;--accInk:#261000;--hot:#ffd34a;--felt:#3a3a38}
 .tb .faceplate{background:linear-gradient(#dadad4,#c5c5bf);color:#161616;border-bottom:3px solid #2b6cb0}
 .tb .fp-emb{background:#222326;border:1px solid #ff7a1a;color:#ff8a33}
 .tb .fp-name{color:#18181a}
@@ -382,7 +387,7 @@ h1 small{display:none}
 .st.cur .num::after{content:' ●';color:#ff2200}
 
 /* Ритм (Roland TR-808/909): тёмный металл, цветная полоса 808, цветные колпачки ручек, LED темпа, кнопки шагов с огоньками */
-.case.dr{--wood:#2f2f33;--acc:#ff5a1f;--accInk:#1a0800;--hot:#ffd34a}
+.case.dr{--wood:#2f2f33;--acc:#ff5a1f;--accInk:#1a0800;--hot:#ffd34a;--felt:#2b2b2e}
 .dr .faceplate{background:linear-gradient(#242427,#17171a);border-bottom:4px solid #e64819;box-shadow:0 3px 0 #e8b81e}
 .dr .fp-emb{background:#18181b;border:1px solid #ff5a1f;color:#ff8a33}
 .dr .fp-name{color:#f5f2ea}
@@ -506,12 +511,13 @@ h1 small{display:none}
 .fp-led{display:none;min-width:46px;padding:5px 9px;border-radius:4px;background:#140303;border:2px solid #050505;color:#ff2a1f;text-shadow:0 0 8px #ff2a1faa;font:700 20px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;box-shadow:inset 0 0 10px #000}
 .fp-alg{display:none;align-items:center;justify-content:center;padding:4px 8px;border-radius:5px;background:#161311;border:1px solid #4a3f39}
 .fp-alg svg{display:block;height:40px;width:auto}
+.fp-scope{display:block;width:120px;height:44px;border-radius:4px;background:#070a09;border:2px solid #050505;box-shadow:inset 0 0 10px #000;flex:0 0 auto}
 .lcd{display:none;padding:7px 12px;border-radius:4px;border:3px solid #0a0a0a;font:600 14px/1.25 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-width:190px;max-width:340px;min-height:44px}
-@media(max-width:650px){.faceplate{padding:8px 12px;gap:8px}.fp-disp{margin-left:0;width:100%}.lcd{flex:1 1 160px;min-width:0;max-width:none}}
+@media(max-width:650px){.faceplate{padding:8px 12px;gap:8px}.fp-disp{margin-left:0;width:100%}.fp-scope{width:96px;height:38px}.lcd{flex:1 1 160px;min-width:0;max-width:none}}
 </style></head><body>
 <div class="case" id="root">
  <div class="top">
-  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.46</span>
+  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.47</span>
   <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div></div>
   <button class="pb" data-tg="pre:-1" aria-label="Предыдущий пресет">◀</button><select id="preset" aria-label="Пресет"><option value="">Пресет…</option></select><button class="pb" data-tg="pre:1" aria-label="Следующий пресет">▶</button>
   <button id="saveBtn">Сохранить</button>
@@ -525,7 +531,7 @@ h1 small{display:none}
  <div class="fx" id="fx"></div>
  <div class="faceplate" id="faceplate">
   <div class="fp-brand"><div class="fp-emb" id="fpEmb"></div><div class="fp-meta"><div class="fp-name" id="fpName">МУГ</div><div class="fp-sub" id="fpSub">монофонический синтезатор</div></div></div>
-  <div class="fp-disp"><div class="fp-led" id="fpLed">01</div><div class="fp-alg" id="fmAlg"></div><div class="lcd" id="lcd"></div></div>
+  <div class="fp-disp"><div class="fp-led" id="fpLed">01</div><div class="fp-alg" id="fmAlg"></div><canvas class="fp-scope" id="fpScope" width="240" height="88" aria-label="Осциллограф"></canvas><div class="lcd" id="lcd"></div></div>
  </div>
  <div class="panel" id="panel"></div>
  <div class="lppage" id="lpPage"><div class="loopw" id="loopw"><span class="lpl">Лупер</span><button class="pb lpb" id="lpMet" data-tg="loop:met" title="Метроном: щёлкает каждую долю (в запись не попадает)">Метроном</button><button class="lpt" id="lpTd" aria-label="Медленнее">−</button><small id="lpBpm" class="lpbpm">♩137</small><button class="lpt" id="lpTu" aria-label="Быстрее">+</button><button class="pb lpb" id="lpCnt" data-tg="loop:cnt" title="Сначала 4 щелчка, запись начётся на пятом">● С отсчётом</button><button class="pb lpb" id="lpRec" data-tg="loop:recOn">● Запись</button><button class="pb lpb" id="lpCls" data-tg="loop:close">■ Замкнуть</button><button class="pb lpb" id="lpDub" data-tg="loop:dubOn">+ Наложить</button><button class="pb lpb" id="lpDubX" data-tg="loop:dubOff">■ Хватит</button><span class="lplen" id="lpLen" title="Сколько тактов писать. Луп замкнётся сам ровно через столько тактов"><button data-v="0">своб.</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button><i>тактов</i></span><button class="pb lpb" id="lpStop" data-tg="loop:stop">■</button><button class="pb lpb" id="lpUndo" data-tg="loop:undo" title="Отменить последний слой лупера">↩ Отмена</button><button class="pb lpb" id="lpClr" data-tg="loop:clear" title="Стереть луп">✕</button><span class="lpbar"><i id="lpPos"></i></span><small id="lpSt">пусто</small><button id="recBtn" title="Записать всё, что звучит, в файл">● Запись в файл</button></div><h2>Дорожки лупера</h2><div id="lpTracks"><div class="lpempty">Пока пусто. Нажми «● Запись» выше или «● Зап» на нижней панели: каждое «+ Наложить» станет отдельной дорожкой.</div></div></div>
@@ -1370,12 +1376,26 @@ let I=INST[cur];
 const save=()=>{try{localStorage.setItem(cur+'.S',JSON.stringify(I.S));localStorage.setItem(cur+'.map',JSON.stringify(I.MAP));localStorage.setItem('synth.cur',cur);localStorage.setItem(cur+'.pre',JSON.stringify([I.pname||'',!!I.pmod]));localStorage.setItem(cur+'.user',JSON.stringify(I.USER));localStorage.setItem('fx.S',JSON.stringify(FXI.S));localStorage.setItem('fx.map',JSON.stringify(FXI.MAP))}catch(e){}};
 const $=q=>document.querySelector(q),root=$('#root'),panel=$('#panel'),pre=$('#preset');
 
+const WAVE_ICO={
+ 'Треуг':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9 L7 3 L17 9 L22 3"/></svg>',
+ 'Пила':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9 L11 3 L11 9 L20 3 L20 9"/></svg>',
+ 'Квадр':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9 V3 H11 V9 H20 V3"/></svg>',
+ 'Узкий':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9 V3 H6 V9 H13 V3 H17 V9"/></svg>',
+ 'Супер':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 9 L9 3 L9 9 L16 3 L16 9"/><path d="M5 10 L12 4 L12 10 L19 4 L19 10" opacity=".6"/></svg>',
+ 'Гипер':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 9 L8 3 L8 9 L14 3 L14 9 L20 3"/><path d="M4 10 L10 4 L10 10 L16 4 L16 10 L22 4" opacity=".6"/></svg>',
+ 'Синус':'<svg viewBox="0 0 24 12" width="22" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6 Q7 0 12 6 T22 6"/></svg>'
+};
+const LAB_ICO={
+ saw:'<svg viewBox="0 0 16 10" width="15" height="9" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8 L8 2 L8 8 L15 2"/></svg>',
+ pul:'<svg viewBox="0 0 16 10" width="15" height="9" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8 V2 H7 V8 H13 V2"/></svg>'
+};
 const ctlHTML=(c,ui=I.ui)=>{const[id,lab,opts]=c;
- if(opts==='C')return `<div class="ctl cy" data-id="${id}"><button class="cyb"></button><div class="lab">${lab}</div><div class="cc"></div></div>`;
+ const lhtml=(LAB_ICO[id]||'')+lab;
+ if(opts==='C')return `<div class="ctl cy" data-id="${id}"><button class="cyb"></button><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
  if(opts==='T')return `<div class="ctl tg" data-id="${id}"><button class="tgb">${lab}</button><div class="cc"></div></div>`;
- if(opts)return `<div class="ctl sel" data-id="${id}"><div class="seg">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="lab">${lab}</div><div class="cc"></div></div>`;
- if(ui==='f')return `<div class="ctl f" data-id="${id}"><div class="fad"><div class="cap"></div><i class="gh"></i></div><div class="lab">${lab}</div><div class="cc"></div></div>`;
- return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${lab}</div><div class="cc"></div></div>`};
+ if(opts)return `<div class="ctl sel" data-id="${id}"><div class="seg">${opts.map((o,i)=>WAVE_ICO[o]?`<button data-i="${i}" class="wb">${WAVE_ICO[o]}<span>${o}</span></button>`:`<button data-i="${i}">${o}</button>`).join('')}</div><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
+ if(ui==='f')return `<div class="ctl f" data-id="${id}"><div class="fad"><div class="cap"></div><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
+ return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`};
 let els={};
 let learn=false,armed=null,pickupOn=true,padDrOn=false;
 try{pickupOn=localStorage.getItem('synth.pickup')!=='0';padDrOn=localStorage.getItem('synth.paddr')==='1'}catch(_){}
@@ -1463,6 +1483,7 @@ function tbKey(n){
   selStep=(selStep+1)%16;seqEdit();return false}
  return false}
 function fromWork(k,d){if(d.t!=='step')return;
+ if(d.i>=0)scopeWake();
  if(k==='dr'){drStep=d.i;if(cur!=='dr')return;document.querySelectorAll('#seq .dc.cur').forEach(x=>x.classList.remove('cur'));
   if(d.i>=0)document.querySelectorAll(`#seq .dc[data-i="${d.i}"]`).forEach(x=>x.classList.add('cur'));return}
  if(k!=='tb')return;playStep=d.i;
@@ -1486,6 +1507,37 @@ const FM_ALGS=[
  '<svg viewBox="0 0 96 38"><g fill="#48d6be" stroke="#0d0b0a"><rect x="4" y="11" width="16" height="12" rx="2"/><rect x="25" y="11" width="16" height="12" rx="2"/><rect x="46" y="11" width="16" height="12" rx="2"/><rect x="67" y="11" width="16" height="12" rx="2"/></g><path d="M12 23V30H90M33 23V30M54 23V30M75 23V30" fill="none" stroke="#ffe9a8" stroke-width="1.5"/><g font-family="monospace" font-size="9" font-weight="700" fill="#111" text-anchor="middle"><text x="12" y="20">4</text><text x="33" y="20">3</text><text x="54" y="20">2</text><text x="75" y="20">1</text></g></svg>'
 ];
 const FP_TAG={moog:' · MODEL D',juno:' · 106',fm:' · DX',vir:' · VIRUS',ryk:' · SUPERSAW',eth:' · HYBRIDA',tb:' · 303',dr:' · 808'};
+const SCOPE_COL={moog:'#5eead4',juno:'#ff6a3d',fm:'#7ce872',vir:'#ff4c42',ryk:'#ffaa33',eth:'#f3c669',tb:'#ff7a1a',dr:'#ff5a1f'};
+const scopeBuf=new Float32Array(256);let scopeRaf=0,scopeQuiet=0;
+function scopeDraw(live=false){
+ const cv=$('#fpScope');if(!cv)return;
+ const w=cv.width,h=cv.height,c=cv.getContext('2d'),col=SCOPE_COL[cur]||'#5ec8f2';
+ c.clearRect(0,0,w,h);
+ c.strokeStyle='#ffffff14';c.lineWidth=1;c.beginPath();
+ c.moveTo(0,h/2);c.lineTo(w,h/2);c.moveTo(w/2,0);c.lineTo(w/2,h);c.stroke();
+ let maxA=0,trig=0;
+ if(live&&fx&&fx.an){
+  fx.an.getFloatTimeDomainData(scopeBuf);
+  for(let i=1;i<128;i++){if(scopeBuf[i-1]<0&&scopeBuf[i]>=0){trig=i;break}}
+  for(let i=0;i<128;i++){const a=Math.abs(scopeBuf[trig+i]);if(a>maxA)maxA=a}
+ }
+ c.save();c.strokeStyle=col;c.lineWidth=3.2;c.shadowColor=col;c.shadowBlur=maxA>.01?9:0;
+ c.beginPath();
+ const mid=h/2,gain=h*.44;
+ for(let x=0;x<w;x+=2){
+  const idx=trig+Math.floor(x*120/w),v=live?Math.max(-1,Math.min(1,scopeBuf[idx]*1.35)):0;
+  const y=mid-v*gain;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}
+ c.stroke();c.restore();
+ return maxA}
+function scopeTick(){
+ if(document.hidden||root.classList.contains('lpv')||!fx||!fx.an){scopeRaf=0;return}
+ const a=scopeDraw(true);
+ if(a<.0025)scopeQuiet++;else scopeQuiet=0;
+ if(scopeQuiet<45)scopeRaf=requestAnimationFrame(scopeTick);
+ else{scopeRaf=0;scopeDraw(false)}}
+function scopeWake(){
+ if(!fx||!fx.an||document.hidden||root.classList.contains('lpv'))return;
+ scopeQuiet=0;if(!scopeRaf)scopeRaf=requestAnimationFrame(scopeTick)}
 let ctx=null,nodes={},loopN=null;
 const send=()=>{const nd=nodes[cur];if(nd)nd.port.postMessage({t:'p',p:I.params(I.S)})};
 const lcd=t=>{const l=$('#lcd');if(l)l.textContent=t};
@@ -1507,7 +1559,8 @@ function updateFaceplate(){
  const ptxt=I.pname?I.pname.slice(2)+(I.pmod?' *':''):'Ручной режим';
  if(cur==='fm')lcd(ptxt+'\n'+I.OPTS.alg[I.S.alg|0]+' · 4 оп.');
  else if(cur==='dr')lcd('БАНК '+I.OPTS.bank[I.S.bank|0]+' · '+ptxt);
- else lcd(ptxt+'\n'+I.sub)}
+ else lcd(ptxt+'\n'+I.sub);
+ scopeDraw(!!scopeRaf)}
 function build(){
  panel.innerHTML=I.SEC.map(([t,rows])=>`<section class="sec"><h2>${t}</h2>${rows.map(r=>`<div class="row">${r.map(c=>typeof c==='string'?`<div class="rl">${c}</div>`:ctlHTML(c)).join('')}</div>`).join('')}</section>`).join('');
  els={};document.querySelectorAll('#fx .ctl,#sw .ctl,#playc .ctl,#panel .ctl').forEach(e=>els[e.dataset.id]=e);
@@ -1541,8 +1594,9 @@ const set=(id,v)=>{const O=own(id);O.S[id]=O.OPTS[id]?v:Math.max(0,Math.min(1,v)
 let fx=null;
 function makeFx(){const c=ctx,f={in:c.createGain(),sh:c.createWaveShaper(),post:c.createGain(),lp:c.createBiquadFilter(),
   send:c.createGain(),dl:c.createDelay(2),fb:c.createGain(),tone:c.createBiquadFilter(),wet:c.createGain(),last:-1,
-  master:c.createGain(),comp:c.createDynamicsCompressor(),mk:c.createGain(),rsend:c.createGain(),cv:c.createConvolver(),rwet:c.createGain(),rlast:-1};
- f.master.connect(f.comp);f.comp.connect(f.mk);f.mk.connect(c.destination);
+  master:c.createGain(),comp:c.createDynamicsCompressor(),mk:c.createGain(),an:c.createAnalyser(),rsend:c.createGain(),cv:c.createConvolver(),rwet:c.createGain(),rlast:-1};
+ f.an.fftSize=256;f.an.smoothingTimeConstant=.7;
+ f.master.connect(f.comp);f.comp.connect(f.mk);f.mk.connect(f.an);f.mk.connect(c.destination);
  f.lp.connect(f.rsend);f.cv.connect(f.rwet);f.rwet.connect(f.master);
  f.sh.oversample='4x';f.lp.type='lowpass';f.tone.type='lowpass';f.tone.frequency.value=3500;
  f.chain=c.createGain();f.byp=c.createGain();f.in.connect(f.byp);f.byp.connect(f.master);f.in.connect(f.chain);f.chain.connect(f.sh);f.sh.connect(f.post);f.post.connect(f.lp);f.lp.connect(f.master);
@@ -1590,7 +1644,7 @@ async function start(){
     const made={};
     for(const k in INST){made[k]=new AudioWorkletNode(ctx,k,{outputChannelCount:[2]})}
     for(const k in made){made[k].connect(fx.vol[k]);nodes[k]=made[k];made[k].port.onmessage=e=>fromWork(k,e.data)}
-    loopN=new AudioWorkletNode(ctx,'loop',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[2,2]});fx.mk.connect(loopN);loopN.connect(ctx.destination,0);loopN.connect(ctx.destination,1);
+    loopN=new AudioWorkletNode(ctx,'loop',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[2,2]});fx.mk.connect(loopN);loopN.connect(ctx.destination,0);loopN.connect(ctx.destination,1);loopN.connect(fx.an,0);
     loopN.port.onmessage=e=>{const d=e.data;if(d.t==='ast'){if(d.g===arpGen)arpStep('a',d.i)}else if(d.t==='wave'){lpWaves[d.id]=d.P;lpDraw()}else{loopUI(d);lpTracks(d)}};loopN.port.postMessage({t:'abpm',v:60+FXI.S.fxATempo*140});loopN.port.postMessage({t:'vol',v:1.5625*FXI.S.fxV_loop*FXI.S.fxV_loop});loopN.port.postMessage({t:'met',v:loopMet()});loopN.port.postMessage({t:'bars',v:loopBars()});loopN.port.postMessage({t:'lat',v:loopLat()});loopUI({mode:'idle',len:0,pos:0});
     awMode='AW';awErr='';
    }catch(e){
@@ -1652,7 +1706,7 @@ function noteOn(n,vel=100){const nd=nodes[cur];
  if(cur==='tb'&&tbKey(n)){light(n,true);return}
  if(cur==='moog'){const r=stack.length===0;const i=stack.indexOf(n);if(i>=0)stack.splice(i,1);stack.push(n);nd.port.postMessage({t:'on',n,r})}
  else nd.port.postMessage({t:'on',n,v:vel});
- light(n,true)}
+ light(n,true);scopeWake()}
 function noteOff(n){const p=pendingNotes.get(n);if(p){p.up=true;light(n,false);return}light(n,false);const nd=nodes[cur];
  if(cur==='moog'){const i=stack.indexOf(n);if(i>=0)stack.splice(i,1);if(!nd)return;
   if(stack.length)nd.port.postMessage({t:'on',n:stack[stack.length-1],r:false});else nd.port.postMessage({t:'off'})}
@@ -1685,7 +1739,7 @@ function onMsg(e){midiPulse();const[s,a,b=0]=e.data,t=s&0xf0;
   if(learn&&padTarget()){padLearn(nk);return}
   if(PAD[nk]){padRun(PAD[nk]);return}
   if(!ctx||ctx.state!=='running'){midiNamesUI();return}
-  if(padDrOn&&ch===10&&nodes.dr){nodes.dr.port.postMessage({t:'on',n:GM_DR[a]??a,v:b});mon.textContent='ритм-пэд '+a;return}
+  if(padDrOn&&ch===10&&nodes.dr){nodes.dr.port.postMessage({t:'on',n:GM_DR[a]??a,v:b});mon.textContent='ритм-пэд '+a;scopeWake();return}
   playIn(a,b)}
  else if(t===0x80||(t===0x90&&b===0)){if(padDrOn&&ch===10&&!PAD[nk])return;if(!PAD[nk])playOut(a)}
  else if(t===0xC0){const vals=[...pre.options].map(o=>o.value).filter(Boolean);
@@ -1822,7 +1876,8 @@ function loopUI(d){const r=$('#lpRec'),st=$('#lpStop'),t=$('#lpSt');if(!r)return
   if(ms){ms.textContent=md==='stop'?'▶':'■';ms.classList.toggle('play',md==='play'||md==='dub')}
   if(mu)mu.classList.toggle('off',!(md==='cnt'||md==='rec'||md==='dub'||(d.tracks&&d.tracks.length)));
   if(mp)mp.style.width=pw;
-  if(mt)mt.textContent=md==='rec'&&(d.bars)?'Такт '+Math.min(d.bar,d.bars)+'/'+d.bars:txt}}
+  if(mt)mt.textContent=md==='rec'&&(d.bars)?'Такт '+Math.min(d.bar,d.bars)+'/'+d.bars:txt}
+ if(md==='play'||md==='dub'||md==='rec')scopeWake()}
 $('#mlpAct').onclick=()=>{const m=lpState.mode;
  if(m==='idle'&&!lpState.wait)loopCmd('recOn');
  else if(m==='rec')loopCmd('close');
@@ -1837,7 +1892,7 @@ const lpWaves={};let lpLast=null,spSent=0,lpNames={},lpNameN=0;
 function loopView(on){const was=root.classList.contains('lpv');root.classList.toggle('lpv',on);$('#swLoop').classList.toggle('on',on);
  const mo=$('#mlpOpen');if(mo){mo.classList.toggle('on',on);mo.textContent=on?'← К синту':'≡ Лупер'}
  if(on){$('#title').innerHTML='Лупер <small>дорожки</small>';$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.remove('on'));lpDraw()}
- else if(was){$('#title').innerHTML=`${I.name} <small>${I.sub}</small>`;$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur))}}
+ else if(was){$('#title').innerHTML=`${I.name} <small>${I.sub}</small>`;$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));scopeDraw(false);scopeWake()}}
 function lpTracks(d){if(d.t!=='lp')return;lpLast=d;
  if(loopN&&d.lenS&&(d.mode==='play'||d.mode==='stop'||d.mode==='dub')&&!d.spare&&!d.full&&d.sg===spSent){spSent++;const L=new Float32Array(d.lenS),R=new Float32Array(d.lenS);loopN.port.postMessage({t:'spare',L,R},[L.buffer,R.buffer])}
  const box=$('#lpTracks');let list=d.tracks||[];
