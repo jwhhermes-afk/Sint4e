@@ -1,0 +1,173 @@
+name: Сборка Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - 'agy/*'
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'icon-192.png'
+      - 'icon-512.png'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачиваем код репозитория
+        uses: actions/checkout@v4
+
+      - name: Настраиваем Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Настраиваем Java 17 (для Capacitor Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Читаем версию приложения
+        id: ver
+        shell: bash
+        run: |
+          VER=$(python3 -c "import re; m=re.search(r'в\.(\d+)', open('index.html', encoding='utf-8').read()); print(m.group(1) if m else '1')")
+          echo "num=$VER" >> "$GITHUB_OUTPUT"
+          echo "Версия Sint4e: v$VER"
+
+      - name: Собираем проект Capacitor и патчим права Web MIDI
+        shell: bash
+        run: |
+          set -e
+          BUILD_DIR="$RUNNER_TEMP/cap-sint4e"
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR/www"
+
+          cp index.html manifest.webmanifest icon-192.png icon-512.png "$BUILD_DIR/www/"
+
+          cd "$BUILD_DIR"
+          npm init -y
+          npm install @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6
+
+          cat > capacitor.config.json << 'EOF'
+          {
+            "appId": "ru.sint4e.app",
+            "appName": "Sint4e",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "hostname": "localhost"
+            }
+          }
+          EOF
+
+          npx cap add android
+          npx cap sync android
+
+          # Разрешаем Web MIDI (SysEx / контроллеры вроде Panda MINI) внутри Android WebView
+          cat > android/app/src/main/java/ru/sint4e/app/MainActivity.java << 'EOF'
+          package ru.sint4e.app;
+
+          import android.os.Bundle;
+          import android.webkit.PermissionRequest;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebChromeClient;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(this.bridge) {
+                          @Override
+                          public void onPermissionRequest(final PermissionRequest request) {
+                              boolean isMidi = false;
+                              if (request != null && request.getResources() != null) {
+                                  for (String r : request.getResources()) {
+                                      if (PermissionRequest.RESOURCE_MIDI_SYSEX.equals(r) || (r != null && r.contains("MIDI"))) {
+                                          isMidi = true;
+                                          break;
+                                      }
+                                  }
+                              }
+                              if (isMidi) {
+                                  runOnUiThread(() -> request.grant(request.getResources()));
+                              } else {
+                                  super.onPermissionRequest(request);
+                              }
+                          }
+                      });
+                  }
+              }
+          }
+          EOF
+
+          # Добавляем разрешения в AndroidManifest.xml и прописываем версию в build.gradle
+          python3 - << 'PY'
+          import os, re, shutil, glob
+
+          ver = os.environ.get('APP_VER', '1')
+          mf_path = 'android/app/src/main/AndroidManifest.xml'
+          with open(mf_path, 'r', encoding='utf-8') as f:
+              mf = f.read()
+          add_perms = []
+          if 'MODIFY_AUDIO_SETTINGS' not in mf:
+              add_perms.append('    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />')
+          if 'android.hardware.usb.host' not in mf:
+              add_perms.append('    <uses-feature android:name="android.hardware.usb.host" android:required="false" />')
+          if add_perms:
+              mf = mf.replace('<application', '\n'.join(add_perms) + '\n\n    <application', 1)
+          with open(mf_path, 'w', encoding='utf-8') as f:
+              f.write(mf)
+
+          bg_path = 'android/app/build.gradle'
+          with open(bg_path, 'r', encoding='utf-8') as f:
+              bg = f.read()
+          bg = re.sub(r'versionCode\s+\d+', f'versionCode {ver}', bg)
+          bg = re.sub(r'versionName\s+"[^"]*"', f'versionName "1.{ver}"', bg)
+          with open(bg_path, 'w', encoding='utf-8') as f:
+              f.write(bg)
+
+          # Ставим иконку Sint4e вместо стандартной иконки Capacitor
+          for d in glob.glob('android/app/src/main/res/mipmap-anydpi*'):
+              shutil.rmtree(d, ignore_errors=True)
+          for p in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher*.png'):
+              src = 'www/icon-512.png' if ('xxhdpi' in p or 'xxxhdpi' in p) else 'www/icon-192.png'
+              shutil.copy2(src, p)
+          PY
+        env:
+          APP_VER: ${{ steps.ver.outputs.num }}
+
+      - name: Собираем Debug APK через Gradle
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/cap-sint4e/android"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Sint4e-v${{ steps.ver.outputs.num }}.apk"
+
+      - name: Загружаем APK в артефакты сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sint4e-v${{ steps.ver.outputs.num }}-apk
+          path: Sint4e-v${{ steps.ver.outputs.num }}.apk
+
+      - name: Публикуем APK в GitHub Releases (прямая ссылка без ZIP)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v${{ steps.ver.outputs.num }}
+          target_commitish: ${{ github.sha }}
+          name: Sint4e APK в.${{ steps.ver.outputs.num }}
+          prerelease: true
+          files: Sint4e-v${{ steps.ver.outputs.num }}.apk
+          body: |
+            Тестовый Android APK для **Sint4e в.${{ steps.ver.outputs.num }}** (обёртка Capacitor WebView с разрешением Web MIDI и `https://localhost`).
+            Нажмите на файл **Sint4e-v${{ steps.ver.outputs.num }}.apk** ниже, чтобы скачать и установить на планшет или телефон.
