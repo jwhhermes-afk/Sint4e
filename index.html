@@ -536,11 +536,69 @@ h1 small{display:none}
 .fp-scope{display:block;width:120px;height:44px;border-radius:4px;background:#070a09;border:2px solid #050505;box-shadow:inset 0 0 10px #000;flex:0 0 auto}
 .lcd{display:none;padding:7px 12px;border-radius:4px;border:3px solid #0a0a0a;font:600 14px/1.25 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-width:190px;max-width:340px;min-height:44px}
 @media(max-width:650px){.faceplate{padding:8px 12px;gap:8px}.fp-disp{margin-left:0;width:100%}.fp-scope{width:96px;height:38px}.lcd{flex:1 1 160px;min-width:0;max-width:none}}
+
+/* ---- режим «Сцена» (живое выступление / джем) ---- */
+#swStage::before{background:#5c4d2e}
+#swStage.on::before{background:#fbbf24;box-shadow:0 0 9px #fbbf24}
+#swStage.on{background:linear-gradient(#382d16,#241c0d);color:#fef3c7;box-shadow:inset 0 1px 0 #ffffff2a,inset 0 -2px 0 #fbbf24}
+#stagePage{display:none;padding:12px 14px 16px;background:radial-gradient(circle at 50% 0%,#1a1e29 0%,#101218 75%);color:#eef2ff;gap:12px}
+.stv #stagePage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stv #panel,.stv #seq,.stv #lpPage,.stv #fx{display:none!important}
+@media(max-width:860px){.stv #stagePage{grid-template-columns:1fr}}
+.stcard{background:linear-gradient(#1b1f29,#14171f);border:1px solid #2e3444;border-radius:12px;padding:12px;box-shadow:inset 0 1px 0 #ffffff0d,0 4px 14px #0006;display:flex;flex-direction:column;gap:10px}
+.stcard h3{margin:0;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#93a0ba;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stcard h3 small{font-weight:500;text-transform:none;letter-spacing:0;color:#6e7a94}
+.st-insts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:520px){.st-insts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sti{display:flex;align-items:stretch;border-radius:9px;overflow:hidden;border:1px solid #353c4d;background:linear-gradient(#272c38,#1d212b);box-shadow:inset 0 1px 0 #ffffff14}
+.sti.on{border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sti button{border:0;border-radius:0;background:transparent;box-shadow:none;min-height:46px;padding:0 8px;color:#dbe2f0;font-size:14px}
+.sti .sti-go{flex:1 1 auto;text-align:left;font-weight:700;display:flex;align-items:center;gap:6px}
+.sti .sti-go::before{content:'';width:7px;height:7px;border-radius:50%;background:#464e62;flex:0 0 auto}
+.sti.on .sti-go{color:#fff;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.sti.on .sti-go::before{background:var(--acc);box-shadow:0 0 7px var(--acc)}
+.sti .sti-pl{flex:0 0 36px;padding:0;font-size:13px;border-left:1px solid #333a4a;background:#171b24;color:#9aa6bf}
+.sti .sti-pl.on{background:#ea580c;color:#fff}
+.st-pres{display:flex;flex-wrap:wrap;gap:6px}
+.st-pres button{min-height:40px;padding:0 12px;font-size:13px;border-radius:8px;background:linear-gradient(#262b38,#1c202a);border-color:#384054;color:#d6def0}
+.st-pres button.on{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc);box-shadow:inset 0 1px 0 #fff5}
+.st-pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stpad{min-height:66px;padding:8px 6px;border-radius:10px;background:linear-gradient(#2b303d,#1e222c);border:1px solid #40485c;color:#eef2ff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;box-shadow:inset 0 1px 0 #ffffff1a,0 3px 6px #0007;position:relative;overflow:hidden}
+.stpad::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#485168}
+.stpad.dr::after{background:#f97316}
+.stpad.map::after{background:#38bdf8}
+.stpad.hit{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:var(--accInk);border-color:#fff8;transform:scale(.97);box-shadow:0 0 16px var(--acc)}
+.stpad .p-tag{font-size:10px;font-weight:700;opacity:.65;letter-spacing:.04em;text-transform:uppercase}
+.stpad .p-lbl{font-size:13px;font-weight:700;line-height:1.15;word-break:break-word}
+.st-knobs{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start}
+.st-knobs .ctl.k{width:84px;padding:4px}
+.st-knobs .dial{width:54px;height:54px;background:radial-gradient(circle at 38% 32%,#434959,#14171f 64%);border:2px solid #090b0f;box-shadow:0 0 0 3px #292f3d,0 4px 10px #000a}
+.st-knobs .dial::after{background:var(--acc,#5ec8f2)}
+.st-knobs .lab{color:#e6ecf8;font-size:12px}
+.st-mix{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end}
+@media(max-width:520px){.st-mix{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.st-mix .ctl.vf{width:100%;padding:4px 2px;gap:5px}
+.vfad{width:100%;max-width:38px;height:108px;position:relative;touch-action:none;cursor:ns-resize;background:#0e1016;border:1px solid #2d3342;border-radius:7px;box-shadow:inset 0 2px 6px #000b}
+.vfill{position:absolute;left:4px;right:4px;bottom:4px;height:50%;border-radius:4px;background:linear-gradient(to top,color-mix(in srgb,var(--acc) 55%,#000),var(--acc));opacity:.85;pointer-events:none}
+.vcap{position:absolute;left:2px;right:2px;height:14px;margin-top:-7px;border-radius:3px;border:1px solid #000;background:linear-gradient(#f5f7fb,#b4bac8);box-shadow:0 2px 5px #000a;pointer-events:none}
+.vcap::after{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:#111}
+.vfad .gh{position:absolute;left:-2px;right:-2px;height:4px;margin-top:-2px;border-radius:2px;background:#ff8a3d;box-shadow:0 0 8px #ff8a3d;z-index:4;top:calc(9px + (1 - var(--gv,0)) * (100% - 18px))}
+.st-mix .lab{font-size:11px;color:#cfd7e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st-loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px;border-top:1px dashed #2d3342}
+.st-loop button{min-height:44px;padding:0 14px;font-size:14px;border-radius:9px}
+#stLpAct.rec{background:linear-gradient(#ef4444,#b91c1c);color:#fff;border-color:#fca5a5}
+#stLpAct.dub{background:linear-gradient(#f59e0b,#c77700);color:#1a1000;border-color:#fcd34d}
+#stLpAct.wait{animation:lpw .5s steps(2) infinite}
+#stLpStop.play{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc)}
+#stLpMet.on{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc)}
+.st-lpb{flex:1 1 110px;display:flex;align-items:center;gap:8px;min-width:140px}
+.st-lpb .mlpbar{flex:1 1 auto;height:9px}
+.st-lpb small{font-size:13px;color:#dbe3f5;white-space:nowrap}
 </style></head><body>
 <div class="case" id="root">
  <div class="top">
-  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.48</span>
-  <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div></div>
+  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.49</span>
+  <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swStage" data-tg="stage:view" title="Упрощённый режим для живой игры и выступления">Сцена</button></div></div>
   <button class="pb" data-tg="pre:-1" aria-label="Предыдущий пресет">◀</button><select id="preset" aria-label="Пресет"><option value="">Пресет…</option></select><button class="pb" data-tg="pre:1" aria-label="Следующий пресет">▶</button>
   <button id="saveBtn">Сохранить</button>
   <button id="go">Включить звук и MIDI</button>
@@ -556,6 +614,7 @@ h1 small{display:none}
   <div class="fp-disp"><div class="fp-led" id="fpLed">01</div><div class="fp-alg" id="fmAlg"></div><canvas class="fp-scope" id="fpScope" width="240" height="88" aria-label="Осциллограф"></canvas><div class="lcd" id="lcd"></div></div>
  </div>
  <div class="panel" id="panel"></div>
+ <div class="stagepage" id="stagePage"></div>
  <div class="lppage" id="lpPage"><div class="loopw" id="loopw"><span class="lpl">Лупер</span><button class="pb lpb" id="lpMet" data-tg="loop:met" title="Метроном: щёлкает каждую долю (в запись не попадает)">Метроном</button><button class="lpt" id="lpTd" aria-label="Медленнее">−</button><small id="lpBpm" class="lpbpm">♩137</small><button class="lpt" id="lpTu" aria-label="Быстрее">+</button><button class="pb lpb" id="lpCnt" data-tg="loop:cnt" title="Сначала 4 щелчка, запись начётся на пятом">● С отсчётом</button><button class="pb lpb" id="lpRec" data-tg="loop:recOn">● Запись</button><button class="pb lpb" id="lpCls" data-tg="loop:close">■ Замкнуть</button><button class="pb lpb" id="lpDub" data-tg="loop:dubOn">+ Наложить</button><button class="pb lpb" id="lpDubX" data-tg="loop:dubOff">■ Хватит</button><span class="lplen" id="lpLen" title="Сколько тактов писать. Луп замкнётся сам ровно через столько тактов"><button data-v="0">своб.</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button><i>тактов</i></span><button class="pb lpb" id="lpStop" data-tg="loop:stop">■</button><button class="pb lpb" id="lpUndo" data-tg="loop:undo" title="Отменить последний слой лупера">↩ Отмена</button><button class="pb lpb" id="lpClr" data-tg="loop:clear" title="Стереть луп">✕</button><span class="lpbar"><i id="lpPos"></i></span><small id="lpSt">пусто</small><button id="recBtn" title="Записать всё, что звучит, в файл">● Запись в файл</button></div><h2>Дорожки лупера</h2><div id="lpTracks"><div class="lpempty">Пока пусто. Нажми «● Запись» выше или «● Зап» на нижней панели: каждое «+ Наложить» станет отдельной дорожкой.</div></div></div>
  <div class="kbar"><button id="kbTog" title="Показать или скрыть экранную клавиатуру">Клавиши</button><button id="octDn" aria-label="Октава ниже">−</button><span id="octL"></span><button id="octUp" aria-label="Октава выше">+</button><span class="kbl">экранная клавиатура</span><span class="playc" id="playc"></span><span class="tools"><span class="miniloop" id="miniLoop"><button id="mlpAct" title="Запись / замкнуть / наложить">● Зап</button><button id="mlpStop" title="Стоп / старт лупа">■</button><button id="mlpUndo" title="Отменить последний слой">↩</button><span class="mlpbar"><i id="mlpPos"></i></span><small id="mlpSt">пусто</small><button id="mlpOpen" title="Открыть страницу Лупера">≡ Лупер</button></span></span></div>
  <div class="kb" id="kb"></div>
@@ -1418,7 +1477,7 @@ const ctlHTML=(c,ui=I.ui)=>{const[id,lab,opts]=c;
  if(opts)return `<div class="ctl sel" data-id="${id}"><div class="seg">${opts.map((o,i)=>WAVE_ICO[o]?`<button data-i="${i}" class="wb">${WAVE_ICO[o]}<span>${o}</span></button>`:`<button data-i="${i}">${o}</button>`).join('')}</div><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
  if(ui==='f')return `<div class="ctl f" data-id="${id}"><div class="fad"><div class="cap"></div><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
  return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`};
-let els={};
+let els={},stageEls={};
 let learn=false,armed=null,pickupOn=true,padDrOn=false;
 try{pickupOn=localStorage.getItem('synth.pickup')!=='0';padDrOn=localStorage.getItem('synth.paddr')==='1'}catch(_){}
 const ccPrev={},ccCaught=new Set(),ccZeroSeen={},ccTrigAt={},ccGhost={};
@@ -1433,39 +1492,46 @@ function fmtVal(O,id,v){
  if(id==='tune'){const d=(v-.5)*2;return(d>=0?'+':'')+d.toFixed(2)+' пт'}
  if(id==='o2d'||id==='o3d'){const d=det(v);return(d>=0?'+':'')+d.toFixed(1)+' пт'}
  return Math.round(v*100)+'%'}
-function syncGhost(id){const e=els[id];if(!e)return;const key=(own(id)===FXI?'fx':cur)+':'+id,g=pickupOn?ccGhost[key]:undefined;
+function syncGhostEl(e,id){if(!e)return;const key=(own(id)===FXI?'fx':cur)+':'+id,g=pickupOn?ccGhost[key]:undefined;
  if(g!==undefined){e.classList.add('has-ghost');e.style.setProperty('--gp',(-135+g*270)+'deg');e.style.setProperty('--gv',g)}
  else e.classList.remove('has-ghost')}
+function syncGhost(id){syncGhostEl(els[id],id);syncGhostEl(stageEls[id],id)}
 let tipT=0;
+function visEl(id){const se=root.classList.contains('stv')?stageEls[id]:null;return(se&&se.getBoundingClientRect().width>0)?se:els[id]}
 function showTip(id,text,isPick=false){const tip=$('#valTip');if(!tip)return;
  tip.textContent=text;tip.classList.toggle('pick',!!isPick);tip.classList.remove('bot');
- const e=els[id],t=e&&(e.querySelector('.dial,.fad,.hb,.cyb,.tgb,.seg')||e),r=t?t.getBoundingClientRect():null;
+ const e=visEl(id),t=e&&(e.querySelector('.dial,.fad,.vfad,.hb,.cyb,.tgb,.seg')||e),r=t?t.getBoundingClientRect():null;
  if(r&&r.width>0&&r.height>0){
   const lx=Math.max(58,Math.min(innerWidth-58,r.left+r.width/2));
   const below=r.top<52;
   tip.style.left=lx+'px';tip.style.top=(below?r.bottom+8:r.top-8)+'px';tip.classList.toggle('bot',below);
  }else{tip.style.left='50%';tip.style.top='54px';tip.classList.add('bot')}
  tip.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('on'),950)}
-function showCtlTip(id){const O=own(id),v=O.S[id],e=els[id];
+function showCtlTip(id){const O=own(id),v=O.S[id],e=visEl(id);
  const lab=id.startsWith('fxV_')?(e&&e.title?e.title.replace('Громкость: ',''):'Громкость'):(e&&e.querySelector('.lab')?e.querySelector('.lab').textContent:id);
  const txt=fmtVal(O,id,v);
  const r=e&&e.getBoundingClientRect();
  showTip(id,(r&&r.width>0&&r.height>0&&!id.startsWith('fxV_'))?txt:lab+': '+txt)}
-const show=id=>{const e=els[id];if(!e)return;const O=own(id),v=O.S[id];
+function syncCtlEl(e,id){if(!e)return;const O=own(id),v=O.S[id];
  if(e.classList.contains('cy')){const b=e.querySelector('button');b.textContent=O.OPTS[id][v];b.classList.toggle('on',v>0&&(id==='fxChord'||id==='fxArp'))}
  else if(e.classList.contains('tg'))e.querySelector('button').classList.toggle('on',!!v);
  else if(O.OPTS[id])e.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===v));
  else if(e.classList.contains('hv'))e.querySelector('.hf').style.width=v*100+'%';
+ else if(e.classList.contains('vf')){e.querySelector('.vfill').style.height=v*100+'%';e.querySelector('.vcap').style.top=`calc(7px + ${1-v} * (100% - 14px))`}
  else if(e.classList.contains('f'))e.querySelector('.cap').style.top=`calc(9px + ${1-v} * (100% - 18px))`;
  else e.querySelector('.dial').style.transform=`rotate(${-135+v*270}deg)`;
- syncGhost(id);
- if(id==='arp'&&O===INST.vir){const sec=e.closest('.sec');if(sec)sec.classList.toggle('noarp',!v)}
- if(id==='fxArp'){const pc=document.getElementById('playc');if(pc)pc.classList.toggle('noarp',!v)}
- if(id==='bpm'&&(O===INST.vir||O===INST.tb||O===INST.dr)){e.querySelector('.lab').textContent='Темп '+Math.round(60+v*140);if(O!==INST.vir)lpBpmUI();if(cur==='dr'&&$('#fpLed'))$('#fpLed').textContent=String(Math.round(60+v*140))}
- if(id==='fxATempo')e.querySelector('.lab').textContent='Темп '+Math.round(60+v*140)};
+ syncGhostEl(e,id)}
+const show=id=>{const e=els[id],se=stageEls[id],O=own(id),v=O.S[id];
+ syncCtlEl(e,id);syncCtlEl(se,id);
+ if(e){
+  if(id==='arp'&&O===INST.vir){const sec=e.closest('.sec');if(sec)sec.classList.toggle('noarp',!v)}
+  if(id==='fxArp'){const pc=document.getElementById('playc');if(pc)pc.classList.toggle('noarp',!v)}
+  if(id==='bpm'&&(O===INST.vir||O===INST.tb||O===INST.dr)){e.querySelector('.lab').textContent='Темп '+Math.round(60+v*140);if(O!==INST.vir)lpBpmUI();if(cur==='dr'&&$('#fpLed'))$('#fpLed').textContent=String(Math.round(60+v*140))}
+  if(id==='fxATempo')e.querySelector('.lab').textContent='Темп '+Math.round(60+v*140)}};
 const showCC=()=>{for(const id in els){const M=own(id).MAP,ccs=Object.keys(M).filter(c=>M[c]===id);let t=ccs.length?'CC '+ccs.join(', '):'';
  {const tg=tgOf(id),sp='set'+tg.slice(3)+':',ps=Object.keys(PAD).filter(k=>PAD[k]===tg||PAD[k].startsWith(sp)).map(k=>padLabel(k)+(PAD[k].startsWith(sp)?'→'+own(id).OPTS[id][+PAD[k].slice(sp.length)]:''));if(ps.length)t+=(t?' · ':'')+ps.join(', ')}
- els[id].querySelector('.cc').textContent=t}
+ els[id].querySelector('.cc').textContent=t;
+ if(stageEls[id]){const cc=stageEls[id].querySelector('.cc');if(cc)cc.textContent=t}}
  showPads()};
 $('#fx').innerHTML='<div class="fxbar"><button id="fxTog" aria-expanded="false">▸ Эффекты</button><div class="fxpills"><button class="fxpill" data-fxm="fxOn" title="Общий байпас эффектов">ВКЛ</button><button class="fxpill" data-fxm="fxDistOn">DIST</button><button class="fxpill" data-fxm="fxFiltOn">FILT</button><button class="fxpill" data-fxm="fxDly">DLY</button><button class="fxpill" data-fxm="fxRev">REV</button><button class="fxpill" data-fxm="fxCompOn">COMP</button></div><button id="resetBtn" title="Вернуть пресет и эффекты к исходным">Сброс</button></div><div class="fxbody">'+FXI.GRP.map((g,i)=>`<div class="grp${i?'':' mgrp'}">${g.map(c=>ctlHTML(c,'k')).join('')}</div>`).join('')+'</div>';
 let fxOpen=false;try{fxOpen=localStorage.getItem('synth.fxopen')==='1'}catch(_){}
@@ -1591,7 +1657,9 @@ function build(){
  drawSeq();
  $('#title').innerHTML=`${I.name} <small>${I.sub}</small>`;document.title=I.name+' — синтезатор';
  drawPre();updateFaceplate();
- $('#sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(root.classList.contains('lpv'))loopView(true)}
+ $('#sw').querySelectorAll('button[data-k]').forEach(b=>{const on=b.dataset.k===cur&&!root.classList.contains('stv')&&!root.classList.contains('lpv');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ if(root.classList.contains('lpv'))loopView(true);
+ if(root.classList.contains('stv'))buildStage()}
 build();$('#fx').classList.toggle('off',!FXI.S.fxOn);fxDim();
 
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -1603,12 +1671,13 @@ function drawPre(){if(I.pname&&!preVals(I.pname))I.pname='';const nm=I.pname,mod
   (users.length?`<optgroup label="Мои">${users.map(k=>opt('u:'+k,k)).join('')}</optgroup><optgroup label="Готовые">`:'')+
   Object.keys(I.PRESETS).map(k=>opt('f:'+k,k)).join('')+(users.length?'</optgroup>':'')}
 function loadPre(key){const v=preVals(key);if(!v)return;I.S=clone(Object.assign({},I.DEF,v));I.pname=key;I.pmod=false;dropSynthCatch();
- Object.keys(els).forEach(show);send();link(cur,'bpm');save();drawPre();drawSeq();updateFaceplate();lcd('ПРЕСЕТ\n'+key.slice(2))}
+ Object.keys(els).forEach(show);send();link(cur,'bpm');save();drawPre();drawSeq();updateFaceplate();syncStageMeta();lcd('ПРЕСЕТ\n'+key.slice(2))}
 function link(k,id){if(id!=='bpm'||(k!=='tb'&&k!=='dr'))return;const o=k==='tb'?'dr':'tb',O=INST[o];
  O.S.bpm=INST[k].S.bpm;if(nodes[o])nodes[o].port.postMessage({t:'p',p:O.params(O.S)});
  try{localStorage.setItem(o+'.S',JSON.stringify(O.S))}catch(e){}if(cur===o&&els.bpm)show('bpm')}
 const set=(id,v)=>{const O=own(id);O.S[id]=O.OPTS[id]?v:Math.max(0,Math.min(1,v));show(id);if(id==='fxATempo'&&loopN)loopN.port.postMessage({t:'abpm',v:60+O.S[id]*140});if(O===FXI)applyFx();else{send();link(cur,id)}
- if(O===I&&id!=='play'&&id!=='bank'&&I.pname&&!I.pmod){I.pmod=true;drawPre()}save();if(cur==='dr'&&id==='bank')drawSeq();
+ if(O===I&&id!=='play'&&id!=='bank'&&I.pname&&!I.pmod){I.pmod=true;drawPre();syncStageMeta()}save();if(cur==='dr'&&id==='bank')drawSeq();
+ if(id==='play')syncStageMeta();
  if(cur==='fm'&&id==='alg')$('#fmAlg').innerHTML=FM_ALGS[(I.S.alg|0)%4];
  if(cur==='dr'&&(id==='bpm'||id==='bank'))updateFaceplate();
  if(O===I&&els[id]){const sec=els[id].closest('.row'),rl=sec&&sec.querySelector('.rl'),lab=els[id].querySelector('.lab').textContent;
@@ -1759,9 +1828,9 @@ function onMsg(e){midiPulse();const[s,a,b=0]=e.data,t=s&0xf0;
  const ch=(s&15)+1,nk='n'+ch+':'+a;
  if(t===0x90&&b>0){mon.textContent='нота '+a+' · канал '+ch;
   if(learn&&padTarget()){padLearn(nk);return}
-  if(PAD[nk]){padRun(PAD[nk]);return}
+  if(PAD[nk]){padRun(PAD[nk]);flashStagePad(PAD[nk]);return}
   if(!ctx||ctx.state!=='running'){midiNamesUI();return}
-  if(padDrOn&&ch===10&&nodes.dr){nodes.dr.port.postMessage({t:'on',n:GM_DR[a]??a,v:b});mon.textContent='ритм-пэд '+a;scopeWake();return}
+  if(padDrOn&&ch===10&&nodes.dr){const dn=GM_DR[a]??a;nodes.dr.port.postMessage({t:'on',n:dn,v:b});mon.textContent='ритм-пэд '+a;scopeWake();flashStagePad('dr:'+dn);return}
   playIn(a,b)}
  else if(t===0x80||(t===0x90&&b===0)){if(padDrOn&&ch===10&&!PAD[nk])return;if(!PAD[nk])playOut(a)}
  else if(t===0xC0){const vals=[...pre.options].map(o=>o.value).filter(Boolean);
@@ -1769,7 +1838,7 @@ function onMsg(e){midiPulse();const[s,a,b=0]=e.data,t=s&0xf0;
  else if(t===0xE0){bend=((b<<7|a)-8192)/8192*2;send();mon.textContent='питч '+bend.toFixed(2)}
  else if(t===0xB0){mon.textContent='CC '+a+' = '+b;
   if(learn&&(armedT||(armed&&b===127&&own(armed).OPTS[armed]))){if(b>=64)padLearn('c'+a);return}
-  if(PAD['c'+a]){if(b<64)ccZeroSeen[a]=true;else{const now=Date.now();if(ccZeroSeen[a]){if(!(ccLast[a]>=64))padRun(PAD['c'+a])}else if(b===127&&now-(ccTrigAt[a]||0)>140){ccTrigAt[a]=now;padRun(PAD['c'+a])}}ccLast[a]=b;return}
+  if(PAD['c'+a]){if(b<64)ccZeroSeen[a]=true;else{const now=Date.now();if(ccZeroSeen[a]){if(!(ccLast[a]>=64)){padRun(PAD['c'+a]);flashStagePad(PAD['c'+a])}}else if(b===127&&now-(ccTrigAt[a]||0)>140){ccTrigAt[a]=now;padRun(PAD['c'+a]);flashStagePad(PAD['c'+a])}}ccLast[a]=b;return}
   if(learn&&armed){delete PAD['c'+a];savePad();const M=own(armed).MAP;for(const c in M)if(M[c]===armed)delete M[c];
    delete FXI.MAP[a];for(const k in INST){if(INST[k].MAP!==M)delete INST[k].MAP[a];try{localStorage.setItem(k+'.map',JSON.stringify(INST[k].MAP))}catch(e){}}
    M[a]=armed;dropCatch((own(armed)===FXI?'fx':cur)+':'+armed);els[armed].classList.remove('armed');armed=null;showCC();save();return}
@@ -1790,6 +1859,7 @@ function farSet(far,fid,val){const X=INST[far];X.S[fid]=val;
    if(nodes[far])nodes[far].port.postMessage({t:'p',p:X.params(X.S)});link(far,fid);
    if(X.pname&&!X.pmod&&fid!=='play'&&fid!=='bank')X.pmod=true;
    try{localStorage.setItem(far+'.S',JSON.stringify(X.S));localStorage.setItem(far+'.pre',JSON.stringify([X.pname||'',!!X.pmod]))}catch(e){}
+   if(fid==='play')syncStageMeta();
    mon.textContent=X.name+': '+fid}
 
 // ---- запись, файл настроек, стабильный звук ----
@@ -1871,7 +1941,7 @@ function loopLat(){return ctx?(ctx.baseLatency||0)+(ctx.outputLatency||0):0}
 function loopMet(){try{return localStorage.getItem('loop.met')==='1'}catch(e){return false}}
 function loopTempo(d){const X=INST.dr;farSet('dr','bpm',Math.max(0,Math.min(1,Math.round((X.S.bpm*140+d))/140)));if((cur==='dr'||cur==='tb')&&els.bpm)show('bpm');lpBpmUI()}
 function lpBpmUI(){const e=$('#lpBpm');if(e)e.textContent='♩'+Math.round(60+INST.dr.S.bpm*140)}
-async function loopCmd(c){if(c==='view'){loopView(!root.classList.contains('lpv'));return}if(c==='met'){const v=!loopMet();try{localStorage.setItem('loop.met',v?'1':'0')}catch(e){}$('#lpMet').classList.toggle('on',v);if(loopN)loopN.port.postMessage({t:'met',v});else if(v)await loopCmd('none');return}if(!ctx)await start();if(!loopN){status('Лупер не работает в этом режиме браузера.');return}if(ctx.state!=='running')ctx.resume();if(c==='rec'||c==='cnt')loopN.port.postMessage({t:'lat',v:loopLat()});if(c!=='none')loopN.port.postMessage({t:c})}
+async function loopCmd(c){if(c==='view'){loopView(!root.classList.contains('lpv'));return}if(c==='met'){const v=!loopMet();try{localStorage.setItem('loop.met',v?'1':'0')}catch(e){}$('#lpMet').classList.toggle('on',v);const sm=$('#stLpMet');if(sm)sm.classList.toggle('on',v);if(loopN)loopN.port.postMessage({t:'met',v});else if(v)await loopCmd('none');return}if(!ctx)await start();if(!loopN){status('Лупер не работает в этом режиме браузера.');return}if(ctx.state!=='running')ctx.resume();if(c==='rec'||c==='cnt')loopN.port.postMessage({t:'lat',v:loopLat()});if(c!=='none')loopN.port.postMessage({t:c})}
 let lpState={mode:'idle',wait:null,full:false,cin:false};
 function loopUI(d){const r=$('#lpRec'),st=$('#lpStop'),t=$('#lpSt');if(!r)return;
  const cl=$('#lpCls'),du=$('#lpDub'),dx=$('#lpDubX'),md=d.mode;
@@ -1899,6 +1969,15 @@ function loopUI(d){const r=$('#lpRec'),st=$('#lpStop'),t=$('#lpSt');if(!r)return
   if(mu)mu.classList.toggle('off',!(md==='cnt'||md==='rec'||md==='dub'||(d.tracks&&d.tracks.length)));
   if(mp)mp.style.width=pw;
   if(mt)mt.textContent=md==='rec'&&(d.bars)?'Такт '+Math.min(d.bar,d.bars)+'/'+d.bars:txt}
+ const sa=$('#stLpAct'),ss=$('#stLpStop'),su=$('#stLpUndo'),sp=$('#stLpPos'),st2=$('#stLpSt'),sm=$('#stLpMet');
+ if(sa){sa.classList.toggle('rec',md==='rec');sa.classList.toggle('dub',md==='dub');sa.classList.toggle('wait',(d.wait==='rec'&&!ci)||ci||(md==='rec'&&!!cw));
+  sa.textContent=ci?'… '+(md==='cnt'?d.beat+5:'ждём'):md==='idle'?(d.wait==='rec'?'… ждём':'● Запись'):md==='rec'?(cw?'… до доли':'■ Замкнуть'):md==='dub'?'■ Хватит':'+ Наложить';
+  sa.style.opacity=(md==='stop'||(md==='play'&&d.full))?'.45':'1';
+  if(ss){ss.textContent=md==='stop'?'▶ Старт':'■ Стоп';ss.classList.toggle('play',md==='play'||md==='dub')}
+  if(su)su.classList.toggle('off',!(md==='cnt'||md==='rec'||md==='dub'||(d.tracks&&d.tracks.length)));
+  if(sp)sp.style.width=pw;
+  if(st2)st2.textContent=md==='rec'&&(d.bars)?'Такт '+Math.min(d.bar,d.bars)+'/'+d.bars:txt;
+  if(sm)sm.classList.toggle('on',loopMet())}
  if(md==='play'||md==='dub'||md==='rec')scopeWake()}
 $('#mlpAct').onclick=()=>{const m=lpState.mode;
  if(m==='idle'&&!lpState.wait)loopCmd('recOn');
@@ -1911,7 +1990,7 @@ $('#mlpOpen').onclick=()=>loopView(!root.classList.contains('lpv'));
 
 // ---- лупер: страница дорожек ----
 const lpWaves={};let lpLast=null,spSent=0,lpNames={},lpNameN=0;
-function loopView(on){const was=root.classList.contains('lpv');root.classList.toggle('lpv',on);$('#swLoop').classList.toggle('on',on);
+function loopView(on){if(on)stageView(false);const was=root.classList.contains('lpv');root.classList.toggle('lpv',on);$('#swLoop').classList.toggle('on',on);
  const mo=$('#mlpOpen');if(mo){mo.classList.toggle('on',on);mo.textContent=on?'← К синту':'≡ Лупер'}
  if(on){$('#title').innerHTML='Лупер <small>дорожки</small>';$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.remove('on'));lpDraw()}
  else if(was){$('#title').innerHTML=`${I.name} <small>${I.sub}</small>`;$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));scopeDraw(false);scopeWake()}}
@@ -1946,6 +2025,90 @@ $('#lpTracks').addEventListener('click',e=>{const b=e.target.closest('button');i
  if(b.classList.contains('mu'))loopN.port.postMessage({t:'tm',id,v:!row.classList.contains('muted')});
  else if(b.classList.contains('dl'))loopN.port.postMessage({t:'tdel',id})});
 
+// ---- режим «Сцена» (живое выступление) ----
+const STAGE_KNOBS={
+ moog:['cut','res','cont','glide','fxMix','fxRevMix'],
+ juno:['cut','res','env','lfoP','fxMix','fxRevMix'],
+ ryk:['cut','res','drive','dirt','crush','fxMix'],
+ fm:['fb','det','md','d','fxMix','fxRevMix'],
+ vir:['c1','res','fenv','sat','width','fxRevMix'],
+ eth:['fold','pluck','bow','str','shimmer','fxRevMix'],
+ tb:['cut','res','env','dec','drive','bpm'],
+ dr:['bpm','swing','accA','drive','dc0','fxMix']
+};
+const ST_DRUMS=[[36,'Бочка'],[38,'Малый'],[39,'Хлопок'],[42,'Закр. хэт'],[46,'Откр. хэт'],[41,'Том низ'],[47,'Том выс'],[37,'Римшот']];
+function ctlMeta(id){
+ if(id.startsWith('fxV_')){const k=id.slice(4);return k==='loop'?'Лупер':(INST[k]?INST[k].name:id)}
+ if(id.startsWith('fx')){let l=id;FXI.GRP.forEach(g=>g.forEach(c=>{if(c[0]===id)l=c[1]}));return l}
+ return farLab(I,id)}
+function tgLabel(tg){const[a,b,c]=tg.split(':');
+ if(a==='sw')return INST[b]?INST[b].name:b;
+ if(a==='pre')return +b<0?'Пресет ◀':'Пресет ▶';
+ if(a==='stage')return 'Сцена';
+ if(a==='loop'){return({view:'Лупер',met:'Метроном',cnt:'С отсчётом',recOn:'● Запись',close:'■ Замкнуть',dubOn:'+ Наложить',dubOff:'■ Хватит',stop:'■/▶ Луп',undo:'↩ Отмена',clear:'✕ Очистить'})[b]||b}
+ const X=b==='fx'?FXI:INST[b];if(!X)return tg;
+ const l=b==='fx'?ctlMeta(c):(X.name+': '+farLab(X,c));
+ return a==='set'&&X.OPTS[c]?l+' → '+X.OPTS[c][+tg.split(':')[3]]:l}
+function stageKnobIds(){
+ const out=[];
+ for(const cc in I.MAP){const id=I.MAP[cc];if(!I.OPTS[id]&&!out.includes(id))out.push(id)}
+ for(const cc in FXI.MAP){const id=FXI.MAP[cc];if(!FXI.OPTS[id]&&!id.startsWith('fxV_')&&!out.includes(id))out.push(id)}
+ for(const id of(STAGE_KNOBS[cur]||[]))if(!out.includes(id))out.push(id);
+ return out.slice(0,6)}
+function stagePadSlots(){
+ const slots=[];
+ for(const k in PAD){if(slots.length>=8)break;slots.push({key:k,tag:padLabel(k),lbl:tgLabel(PAD[k]),tg:PAD[k],cls:'map'})}
+ let di=0;
+ while(slots.length<8&&di<ST_DRUMS.length){const[dn,dl]=ST_DRUMS[di++];slots.push({tag:'Барабан',lbl:dl,dn,cls:'dr'})}
+ return slots}
+function syncStageMeta(){if(!root.classList.contains('stv'))return;
+ document.querySelectorAll('#stagePage .sti').forEach(row=>{const k=row.dataset.sk;row.classList.toggle('on',k===cur);
+  const pl=row.querySelector('.sti-pl');if(pl&&INST[k]){const on=!!INST[k].S.play;pl.classList.toggle('on',on);pl.textContent=on?'■':'▶'}});
+ document.querySelectorAll('#stagePage .st-pres button').forEach(b=>b.classList.toggle('on',b.dataset.pk===I.pname&&!I.pmod))}
+function flashStagePad(hit){if(!root.classList.contains('stv'))return;
+ document.querySelectorAll('#stagePage .stpad').forEach(b=>{
+  const ok=(b.dataset.tg&&b.dataset.tg===hit)||(b.dataset.dn&&'dr:'+b.dataset.dn===hit);
+  if(ok){b.classList.add('hit');clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('hit'),150)}})}
+function buildStage(){const sp=$('#stagePage');if(!sp)return;
+ stageEls={};
+ const instHtml=Object.keys(INST).map(k=>{const X=INST[k],hasPl=k==='tb'||k==='dr';
+  return `<div class="sti${k===cur?' on':''}" data-sk="${k}"><button class="sti-go" data-sk="${k}">${X.name}</button>${hasPl?`<button class="sti-pl${X.S.play?' on':''}" data-spl="${k}" title="Запуск / стоп секвенсора">${X.S.play?'■':'▶'}</button>`:''}</div>`}).join('');
+ const presList=[...Object.keys(I.USER).map(k=>['u:'+k,k]),...Object.keys(I.PRESETS).map(k=>['f:'+k,k])];
+ const presHtml=presList.map(([key,name])=>`<button data-pk="${esc(key)}" class="${key===I.pname&&!I.pmod?'on':''}">${esc(name)}</button>`).join('');
+ const slots=stagePadSlots();
+ const padsHtml=slots.map((s,idx)=>`<button class="stpad ${s.cls}" data-sp="${idx}"${s.tg?` data-tg="${esc(s.tg)}"`:''}${s.dn?` data-dn="${s.dn}"`:''}><span class="p-tag">${esc(s.tag)}</span><span class="p-lbl">${esc(s.lbl)}</span></button>`).join('');
+ const knobIds=stageKnobIds();
+ const knobsHtml=knobIds.map(id=>{const O=own(id),ccs=Object.keys(O.MAP).filter(c=>O.MAP[c]===id);
+  return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${esc(ctlMeta(id))}</div><div class="cc">${ccs.length?'CC '+ccs.join(', '):''}</div></div>`}).join('');
+ const mixKeys=[...Object.keys(INST),'loop'];
+ const mixHtml=mixKeys.map(k=>{const id='fxV_'+k,nm=k==='loop'?'Лупер':INST[k].name;
+  return `<div class="ctl vf" data-id="${id}" title="Громкость: ${nm}"><div class="vfad"><div class="vfill"></div><div class="vcap"></div><i class="gh"></i></div><div class="lab">${nm}</div></div>`}).join('');
+ sp.innerHTML=
+  `<section class="stcard st-inst"><h3>Инструменты и пресеты <small>${esc(I.name)}</small></h3><div class="st-insts">${instHtml}</div><div class="st-pres">${presHtml}</div></section>`+
+  `<section class="stcard st-pads"><h3>Пэды <small>${padDrOn?'10-й канал → Ритм':'привязки и барабаны'}</small></h3><div class="st-pads">${padsHtml}</div></section>`+
+  `<section class="stcard st-knobs"><h3>Главные ручки <small>привязанные к Panda MINI + ключевые</small></h3><div class="st-knobs">${knobsHtml}</div></section>`+
+  `<section class="stcard st-mix"><h3>Микшер и Лупер</h3><div class="st-mix">${mixHtml}</div><div class="st-loop"><button id="stLpAct">● Запись</button><button id="stLpStop">■ Стоп</button><button id="stLpUndo">↩ Отмена</button><button id="stLpMet">Метроном</button><div class="st-lpb"><span class="mlpbar"><i id="stLpPos"></i></span><small id="stLpSt">пусто</small></div><button id="stLpPage">Дорожки</button></div></section>`;
+ sp.querySelectorAll('.ctl[data-id]').forEach(e=>{stageEls[e.dataset.id]=e;syncCtlEl(e,e.dataset.id)});
+ if(lpLast)loopUI(lpLast);else{$('#stLpMet').classList.toggle('on',loopMet())}}
+$('#stagePage').addEventListener('click',async e=>{
+ const g=e.target.closest('.sti-go');if(g){const k=g.dataset.sk;if(k&&k!==cur)switchTo(k);return}
+ const pl=e.target.closest('.sti-pl');if(pl){const k=pl.dataset.spl,X=INST[k];if(!ctx)await start();const nv=X.S.play?0:1;if(k===cur)set('play',nv);else farSet(k,'play',nv);syncStageMeta();return}
+ const pk=e.target.closest('.st-pres button');if(pk){loadPre(pk.dataset.pk);return}
+ const pd=e.target.closest('.stpad');if(pd){
+  if(pd.dataset.tg){padRun(pd.dataset.tg);flashStagePad(pd.dataset.tg)}
+  else if(pd.dataset.dn){if(!ctx)await start();if(nodes.dr){nodes.dr.port.postMessage({t:'on',n:+pd.dataset.dn,v:110});scopeWake()}flashStagePad('dr:'+pd.dataset.dn)}
+  return}
+ if(e.target.closest('#stLpAct')){$('#mlpAct').click();return}
+ if(e.target.closest('#stLpStop')){loopCmd('stop');return}
+ if(e.target.closest('#stLpUndo')){loopCmd('undo');return}
+ if(e.target.closest('#stLpMet')){loopCmd('met');return}
+ if(e.target.closest('#stLpPage')){loopView(true)}});
+function stageView(on){if(on)loopView(false);const was=root.classList.contains('stv');root.classList.toggle('stv',on);
+ const sb=$('#swStage');if(sb)sb.classList.toggle('on',on);
+ try{localStorage.setItem('synth.stage',on?'1':'0')}catch(_){}
+ if(on){buildStage();$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.remove('on'));scopeDraw(false);scopeWake()}
+ else if(was){stageEls={};$('#sw').querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));scopeDraw(false);scopeWake()}}
+
 // ---- пэды как кнопки ----
 let armedT=null,armedEl=null,armedIdx=null;const ccLast={};
 function tgOf(id){return'tog:'+(own(id)===FXI?'fx':cur)+':'+id}
@@ -1958,6 +2121,7 @@ function armT(tg,el){if(armedT===tg){for(const k in PAD)if(PAD[k]===tg)delete PA
  disarm();armedT=tg;armedEl=el;el.classList.add('armed')}
 function padRun(tg){const[a,b,c]=tg.split(':');
  if(a==='sw'){if(INST[b]){loopView(false);switchTo(b)}return}
+ if(a==='stage'){stageView(!root.classList.contains('stv'));return}
  if(a==='pre'){prePick(+b);return}
  if(a==='loop'){loopCmd(b);return}
  if(a==='tog'||a==='set'){const X=b==='fx'?FXI:INST[b];if(!X||!X.OPTS[c])return;const v=a==='set'?Math.min(+tg.split(':')[3],X.OPTS[c].length-1):(X.S[c]+1)%X.OPTS[c].length;
@@ -1965,8 +2129,9 @@ function padRun(tg){const[a,b,c]=tg.split(':');
 function prePick(d){const vals=[...pre.options].map(o=>o.value).filter(Boolean);if(!vals.length)return;
  const i=vals.indexOf(I.pname),n=vals.length;loadPre(vals[i<0?(d>0?0:n-1):(i+d+n)%n])}
 function padLabel(k){return k[0]==='n'?'пэд '+k.split(':')[1]:'пэд CC'+k.slice(1)}
-function showPads(){document.querySelectorAll('#sw button[data-k],#swLoop,.pb').forEach(el=>{const tg=el.dataset.k?'sw:'+el.dataset.k:el.dataset.tg;
- const ks=Object.keys(PAD).filter(k=>PAD[k]===tg);if(ks.length)el.dataset.pad=ks.map(padLabel).join(', ');else delete el.dataset.pad})}
+function showPads(){document.querySelectorAll('#sw button[data-k],#swLoop,#swStage,.pb').forEach(el=>{const tg=el.dataset.k?'sw:'+el.dataset.k:el.dataset.tg;
+ const ks=Object.keys(PAD).filter(k=>PAD[k]===tg);if(ks.length)el.dataset.pad=ks.map(padLabel).join(', ');else delete el.dataset.pad});
+ if(root.classList.contains('stv'))buildStage()}
 
 const openCfg=on=>{const d=$('#cfgDrawer'),bk=$('#cfgBack'),cb=$('#cfgBtn');if(!d)return;
  d.classList.toggle('on',on);bk.classList.toggle('on',on);cb.classList.toggle('on',on);cb.setAttribute('aria-expanded',on?'true':'false')};
@@ -1975,7 +2140,7 @@ $('#cfgClose').onclick=()=>openCfg(false);$('#cfgBack').onclick=()=>openCfg(fals
 $('#midiBadge').onclick=()=>openCfg(true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cfgDrawer').classList.contains('on'))openCfg(false)});
 const setLearn=on=>{learn=on;root.classList.toggle('learn',on);$('#learnBtn').classList.toggle('on',on);
- $('#learnBtn').textContent=on?'Готово':'Привязать ручки';if(on)openCfg(false);if(!on)disarm()};
+ $('#learnBtn').textContent=on?'Готово':'Привязать ручки';if(on){openCfg(false);stageView(false)}if(!on)disarm()};
 $('#learnBtn').onclick=()=>setLearn(!learn);
 $('#learnDone').onclick=()=>setLearn(false);
 const pickBtn=$('#pickBtn'),padDrBtn=$('#padDrBtn');
@@ -1984,7 +2149,7 @@ const syncTopBtns=()=>{
  padDrBtn.classList.toggle('on',padDrOn);padDrBtn.querySelector('.swpill').textContent=padDrOn?'ВКЛ':'ВЫКЛ'};
 syncTopBtns();
 pickBtn.onclick=()=>{pickupOn=!pickupOn;ccCaught.clear();for(const k in ccGhost)delete ccGhost[k];Object.keys(els).forEach(syncGhost);try{localStorage.setItem('synth.pickup',pickupOn?'1':'0')}catch(_){}syncTopBtns()};
-padDrBtn.onclick=()=>{padDrOn=!padDrOn;try{localStorage.setItem('synth.paddr',padDrOn?'1':'0')}catch(_){}syncTopBtns()};
+padDrBtn.onclick=()=>{padDrOn=!padDrOn;try{localStorage.setItem('synth.paddr',padDrOn?'1':'0')}catch(_){}syncTopBtns();if(root.classList.contains('stv'))buildStage()};
 const clearAllMaps=()=>{I.MAP={};FXI.MAP={};PAD={};savePad();showCC();save()};
 $('#clearMap').onclick=clearAllMaps;$('#hintClear').onclick=clearAllMaps;
 pre.onchange=()=>{if(pre.value)loadPre(pre.value)};
@@ -2005,8 +2170,9 @@ $('#resetBtn').onclick=()=>{ccCaught.clear();if(I.pname&&preVals(I.pname))loadPr
  for(const k in FXI.DEF)if(!/^fx(V_|Chord|Arp|Rate|AOct|Mod)/.test(k))FXI.S[k]=FXI.DEF[k];Object.keys(els).filter(id=>id.startsWith('fx')).forEach(show);applyFx();save()};
 $('#sw').onclick=e=>{const b=e.target.closest('button');if(e.target.closest('.ctl'))return;if(!b)return;
  if(b.id==='swLoop'){if(learn)armT('loop:view',b);else loopView(!root.classList.contains('lpv'));return}
+ if(b.id==='swStage'){if(learn)armT('stage:view',b);else stageView(!root.classList.contains('stv'));return}
  if(learn){armT('sw:'+b.dataset.k,b);return}
- loopView(false);if(b.dataset.k!==cur)switchTo(b.dataset.k)};
+ loopView(false);stageView(false);if(b.dataset.k!==cur)switchTo(b.dataset.k)};
 function switchTo(k){if(k===cur)return;
  allOff();held.clear();kb.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));setLearn(false);drag=null;dropSynthCatch();
  arpReset();cur=k;I=INST[cur];closeBox();build();send();save()}
@@ -2022,8 +2188,8 @@ const onCtl=e=>{const c=e.target.closest('.ctl');if(!c)return;const id=c.dataset
  if(c.classList.contains('cy')){if(e.target.closest('button'))set(id,(O.S[id]+1)%O.OPTS[id].length);return}
  if(c.classList.contains('tg')){if(e.target.closest('button'))set(id,O.S[id]?0:1);return}
  if(O.OPTS[id]){const b=e.target.closest('button');if(b)set(id,+b.dataset.i);return}
- const h=e.target.closest('.dial,.fad');
- if(h){e.preventDefault();dropCatch((O===FXI?'fx':cur)+':'+id);try{h.setPointerCapture(e.pointerId)}catch(_){}drag={id,y:e.clientY,v:O.S[id],p:e.pointerId,k:h.classList.contains('fad')?Math.max(40,h.clientHeight-18):220};showCtlTip(id)}};
+ const h=e.target.closest('.dial,.fad,.vfad');
+ if(h){e.preventDefault();dropCatch((O===FXI?'fx':cur)+':'+id);try{h.setPointerCapture(e.pointerId)}catch(_){}drag={id,y:e.clientY,v:O.S[id],p:e.pointerId,k:h.classList.contains('fad')||h.classList.contains('vfad')?Math.max(40,h.clientHeight-16):220};showCtlTip(id)}};
 let hdrag=null;
 const hset=(e,id,bar)=>{const r=bar.getBoundingClientRect();if(r.width>0){set(id,(e.clientX-r.left)/r.width);showCtlTip(id)}};
 $('#sw').addEventListener('pointerdown',e=>{const c=e.target.closest('.ctl.hv');if(!c)return;
@@ -2032,7 +2198,7 @@ $('#sw').addEventListener('pointerdown',e=>{const c=e.target.closest('.ctl.hv');
 addEventListener('pointermove',e=>{if(hdrag&&e.pointerId===hdrag.p)hset(e,hdrag.id,hdrag.bar)});
 addEventListener('pointerup',e=>{if(hdrag&&e.pointerId===hdrag.p){hdrag=null;save()}});
 addEventListener('pointercancel',e=>{if(hdrag&&e.pointerId===hdrag.p)hdrag=null});
-panel.addEventListener('pointerdown',onCtl);$('#playc').addEventListener('pointerdown',onCtl);$('#fx').addEventListener('pointerdown',onCtl);
+panel.addEventListener('pointerdown',onCtl);$('#playc').addEventListener('pointerdown',onCtl);$('#fx').addEventListener('pointerdown',onCtl);$('#stagePage').addEventListener('pointerdown',onCtl);
 addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.p){set(drag.id,drag.v+(drag.y-e.clientY)/drag.k);showCtlTip(drag.id)}});
 let lastTap={};
 addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.p){const id=drag.id,now=Date.now(),key=cur+id,O=own(id);
@@ -2061,6 +2227,7 @@ addEventListener('pointerup',up);addEventListener('pointercancel',up);
 kb.addEventListener('click',()=>{if(!ctx)start();else if(ctx.state!=='running')ctx.resume().catch(()=>{})});
 $('#octDn').onclick=()=>{if(base>24){base-=12;drawKb()}};
 $('#octUp').onclick=()=>{if(base<84){base+=12;drawKb()}};
+try{if(localStorage.getItem('synth.stage')==='1')stageView(true)}catch(_){}
 }
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
