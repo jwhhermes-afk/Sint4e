@@ -26,13 +26,12 @@ button,select{font:600 15px Inter,sans-serif;color:var(--ink);background:linear-
 button:active{transform:translateY(1px)}
 select{background:#23252c}
 button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.sw{display:flex;border:1px solid #3c3f4a;border-radius:11px;overflow:hidden;background:#141519;box-shadow:inset 0 2px 6px #0008}
-.sw button{position:relative;border:0;border-radius:0;background:linear-gradient(#262830,#1b1d23);min-width:78px;box-shadow:inset 0 1px 0 #ffffff12;padding-top:4px;color:#d6d9e2}
+.sw{display:flex;flex-wrap:wrap;align-items:stretch;border:1px solid #3c3f4a;border-radius:11px;overflow:hidden;background:#141519;box-shadow:inset 0 2px 6px #0008;max-width:100%}
+.sw button{position:relative;border:0;border-radius:0;background:linear-gradient(#262830,#1b1d23);min-width:62px;box-shadow:inset 0 1px 0 #ffffff12;padding:7px 9px 3px;color:#d6d9e2;font-size:13px}
 .sw button::before{content:'';position:absolute;top:3px;left:18%;right:18%;height:3px;border-radius:2px;background:#3a3e4a;transition:background .15s,box-shadow .15s}
 .sw button.on{background:linear-gradient(color-mix(in srgb,var(--acc) 24%,#23252d),color-mix(in srgb,var(--acc) 12%,#17191f));color:#fff;box-shadow:inset 0 1px 0 #ffffff2a,inset 0 -2px 0 var(--acc)}
 .sw button.on::before{background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.swi{display:flex;flex-direction:column;border-right:1px solid #2e313a}
-.swi:last-child{border-right:0}
+.swi{display:flex;flex-direction:column;flex:1 1 auto;box-shadow:inset -1px 0 0 #2e313a,inset 0 -1px 0 #2e313a}
 .swi button{width:100%}
 .ctl.hv{display:block;padding:0;width:auto;gap:0;background:#121318;cursor:ew-resize;touch-action:none}
 .hb{position:relative;height:18px;margin:4px 6px;background:#090a0d;border:1px solid #2c2f38;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 3px #000c}
@@ -538,66 +537,76 @@ h1 small{display:none}
 @media(max-width:650px){.faceplate{padding:8px 12px;gap:8px}.fp-disp{margin-left:0;width:100%}.fp-scope{width:96px;height:38px}.lcd{flex:1 1 160px;min-width:0;max-width:none}}
 
 /* ---- режим «Сцена» (живое выступление / джем) ---- */
+#swStage{height:100%;padding:8px 13px 4px!important}
 #swStage::before{background:#5c4d2e}
 #swStage.on::before{background:#fbbf24;box-shadow:0 0 9px #fbbf24}
 #swStage.on{background:linear-gradient(#382d16,#241c0d);color:#fef3c7;box-shadow:inset 0 1px 0 #ffffff2a,inset 0 -2px 0 #fbbf24}
-#stagePage{display:none;padding:12px 14px 16px;background:radial-gradient(circle at 50% 0%,#1a1e29 0%,#101218 75%);color:#eef2ff;gap:12px}
-.stv #stagePage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#stagePage{display:none;padding:12px 14px 18px;background:radial-gradient(circle at 50% 0%,#1a1e29 0%,#101218 75%);color:#eef2ff;gap:12px;align-items:start}
+.stv #stagePage{display:grid;grid-template-columns:1.15fr .85fr}
 .stv #panel,.stv #seq,.stv #lpPage,.stv #fx{display:none!important}
-@media(max-width:860px){.stv #stagePage{grid-template-columns:1fr}}
-.stcard{background:linear-gradient(#1b1f29,#14171f);border:1px solid #2e3444;border-radius:12px;padding:12px;box-shadow:inset 0 1px 0 #ffffff0d,0 4px 14px #0006;display:flex;flex-direction:column;gap:10px}
-.stcard h3{margin:0;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#93a0ba;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stcard{background:linear-gradient(#1b1f29,#14171f);border:1px solid #2e3444;border-radius:14px;padding:12px 14px;box-shadow:inset 0 1px 0 #ffffff0d,0 4px 14px #0006;display:flex;flex-direction:column;gap:10px;min-width:0}
+.st-mix{grid-column:1 / -1}
+@media(max-width:860px){.stv #stagePage{grid-template-columns:1fr}.st-mix{grid-column:auto}}
+.stcard h3{margin:0;font:700 12px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#93a0ba;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .stcard h3 small{font-weight:500;text-transform:none;letter-spacing:0;color:#6e7a94}
-.st-insts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-@media(max-width:520px){.st-insts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sti{display:flex;align-items:stretch;border-radius:9px;overflow:hidden;border:1px solid #353c4d;background:linear-gradient(#272c38,#1d212b);box-shadow:inset 0 1px 0 #ffffff14}
+.st-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.st-insts{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px}
+.sti{display:flex;align-items:stretch;border-radius:9px;overflow:hidden;border:1px solid #353c4d;background:linear-gradient(#272c38,#1d212b);box-shadow:inset 0 1px 0 #ffffff14;min-width:0}
 .sti.on{border-color:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 35%,transparent)}
-.sti button{border:0;border-radius:0;background:transparent;box-shadow:none;min-height:46px;padding:0 8px;color:#dbe2f0;font-size:14px}
-.sti .sti-go{flex:1 1 auto;text-align:left;font-weight:700;display:flex;align-items:center;gap:6px}
+.sti button{border:0;border-radius:0;background:transparent;box-shadow:none;min-height:42px;padding:0 8px;color:#dbe2f0;font-size:13px;min-width:0}
+.sti .sti-go{flex:1 1 auto;text-align:left;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sti .sti-go span{overflow:hidden;text-overflow:ellipsis}
 .sti .sti-go::before{content:'';width:7px;height:7px;border-radius:50%;background:#464e62;flex:0 0 auto}
 .sti.on .sti-go{color:#fff;background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .sti.on .sti-go::before{background:var(--acc);box-shadow:0 0 7px var(--acc)}
 .sti .sti-pl{flex:0 0 36px;padding:0;font-size:13px;border-left:1px solid #333a4a;background:#171b24;color:#9aa6bf}
 .sti .sti-pl.on{background:#ea580c;color:#fff}
 .st-pres{display:flex;flex-wrap:wrap;gap:6px}
-.st-pres button{min-height:40px;padding:0 12px;font-size:13px;border-radius:8px;background:linear-gradient(#262b38,#1c202a);border-color:#384054;color:#d6def0}
+.st-pres button{min-height:38px;padding:0 12px;font-size:13px;border-radius:8px;background:linear-gradient(#262b38,#1c202a);border:1px solid #384054;color:#d6def0;box-shadow:inset 0 1px 0 #ffffff18,0 2px 4px #0006}
 .st-pres button.on{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc);box-shadow:inset 0 1px 0 #fff5}
-.st-pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.stpad{min-height:66px;padding:8px 6px;border-radius:10px;background:linear-gradient(#2b303d,#1e222c);border:1px solid #40485c;color:#eef2ff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;box-shadow:inset 0 1px 0 #ffffff1a,0 3px 6px #0007;position:relative;overflow:hidden}
+
+/* квадратные пэды Panda MINI */
+.st-pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:460px;margin:0 auto}
+.stpad{aspect-ratio:1 / 1;width:100%;min-height:0!important;padding:8px 7px!important;border-radius:11px;background:radial-gradient(circle at 50% 35%,#2f3544,#1d212b 78%);border:1px solid #444d63;color:#eef2ff;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;box-shadow:inset 0 1px 0 #ffffff22,inset 0 -3px 0 #10131a,0 4px 8px #0008;position:relative;overflow:hidden}
 .stpad::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#485168}
 .stpad.dr::after{background:#f97316}
 .stpad.map::after{background:#38bdf8}
-.stpad.hit{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:var(--accInk);border-color:#fff8;transform:scale(.97);box-shadow:0 0 16px var(--acc)}
-.stpad .p-tag{font-size:10px;font-weight:700;opacity:.65;letter-spacing:.04em;text-transform:uppercase}
-.stpad .p-lbl{font-size:13px;font-weight:700;line-height:1.15;word-break:break-word}
-.st-knobs{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start}
-.st-knobs .ctl.k{width:84px;padding:4px}
-.st-knobs .dial{width:54px;height:54px;background:radial-gradient(circle at 38% 32%,#434959,#14171f 64%);border:2px solid #090b0f;box-shadow:0 0 0 3px #292f3d,0 4px 10px #000a}
+.stpad.hit{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 72%,#000));color:var(--accInk);border-color:#fff8;transform:scale(.96);box-shadow:0 0 18px var(--acc)}
+.stpad .p-tag{font-size:10px;font-weight:700;opacity:.7;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.stpad .p-tag i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;flex:0 0 auto}
+.stpad.map .p-tag i{background:#38bdf8;opacity:1;box-shadow:0 0 6px #38bdf8}
+.stpad.dr .p-tag i{background:#f97316;opacity:.9}
+.stpad .p-lbl{font-size:12px;font-weight:700;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
+@media(max-width:480px){.st-pads{gap:6px}.stpad{padding:6px 5px!important}.stpad .p-tag{font-size:9px}.stpad .p-lbl{font-size:11px}}
+
+.st-knobs{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start;justify-content:flex-start}
+.st-knobs .ctl.k{width:82px;padding:4px 2px}
+.st-knobs .dial{width:52px;height:52px;background:radial-gradient(circle at 38% 32%,#434959,#14171f 64%);border:2px solid #090b0f;box-shadow:0 0 0 3px #292f3d,0 4px 10px #000a}
 .st-knobs .dial::after{background:var(--acc,#5ec8f2)}
-.st-knobs .lab{color:#e6ecf8;font-size:12px}
-.st-mix{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end}
-@media(max-width:520px){.st-mix{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.st-mix .ctl.vf{width:100%;padding:4px 2px;gap:5px}
-.vfad{width:100%;max-width:38px;height:108px;position:relative;touch-action:none;cursor:ns-resize;background:#0e1016;border:1px solid #2d3342;border-radius:7px;box-shadow:inset 0 2px 6px #000b}
+.st-knobs .lab{color:#e6ecf8;font-size:11px;line-height:1.15;overflow-wrap:break-word;max-width:100%}
+.st-mix-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:700px){.st-mix-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}}
+.st-mix-grid .ctl.vf{width:100%;padding:4px 2px;gap:5px;min-width:0}
+.vfad{width:100%;max-width:40px;height:104px;position:relative;touch-action:none;cursor:ns-resize;background:#0e1016;border:1px solid #2d3342;border-radius:7px;box-shadow:inset 0 2px 6px #000b}
 .vfill{position:absolute;left:4px;right:4px;bottom:4px;height:50%;border-radius:4px;background:linear-gradient(to top,color-mix(in srgb,var(--acc) 55%,#000),var(--acc));opacity:.85;pointer-events:none}
 .vcap{position:absolute;left:2px;right:2px;height:14px;margin-top:-7px;border-radius:3px;border:1px solid #000;background:linear-gradient(#f5f7fb,#b4bac8);box-shadow:0 2px 5px #000a;pointer-events:none}
 .vcap::after{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:#111}
 .vfad .gh{position:absolute;left:-2px;right:-2px;height:4px;margin-top:-2px;border-radius:2px;background:#ff8a3d;box-shadow:0 0 8px #ff8a3d;z-index:4;top:calc(9px + (1 - var(--gv,0)) * (100% - 18px))}
-.st-mix .lab{font-size:11px;color:#cfd7e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.st-loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px;border-top:1px dashed #2d3342}
-.st-loop button{min-height:44px;padding:0 14px;font-size:14px;border-radius:9px}
+.st-mix-grid .lab{font-size:11px;color:#cfd7e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
+.st-loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px dashed #2d3342}
+.st-loop button{min-height:42px;padding:0 13px;font-size:13px;border-radius:9px;background:linear-gradient(#2d323f,#21252f);border:1px solid #404759;color:#eef1f6;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 4px #0006}
 #stLpAct.rec{background:linear-gradient(#ef4444,#b91c1c);color:#fff;border-color:#fca5a5}
 #stLpAct.dub{background:linear-gradient(#f59e0b,#c77700);color:#1a1000;border-color:#fcd34d}
 #stLpAct.wait{animation:lpw .5s steps(2) infinite}
 #stLpStop.play{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc)}
 #stLpMet.on{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc)}
-.st-lpb{flex:1 1 110px;display:flex;align-items:center;gap:8px;min-width:140px}
+.st-lpb{flex:1 1 130px;display:flex;align-items:center;gap:8px;min-width:140px}
 .st-lpb .mlpbar{flex:1 1 auto;height:9px}
 .st-lpb small{font-size:13px;color:#dbe3f5;white-space:nowrap}
 </style></head><body>
 <div class="case" id="root">
  <div class="top">
-  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.49</span>
+  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.50</span>
   <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swStage" data-tg="stage:view" title="Упрощённый режим для живой игры и выступления">Сцена</button></div></div>
   <button class="pb" data-tg="pre:-1" aria-label="Предыдущий пресет">◀</button><select id="preset" aria-label="Пресет"><option value="">Пресет…</option></select><button class="pb" data-tg="pre:1" aria-label="Следующий пресет">▶</button>
   <button id="saveBtn">Сохранить</button>
@@ -2072,11 +2081,11 @@ function flashStagePad(hit){if(!root.classList.contains('stv'))return;
 function buildStage(){const sp=$('#stagePage');if(!sp)return;
  stageEls={};
  const instHtml=Object.keys(INST).map(k=>{const X=INST[k],hasPl=k==='tb'||k==='dr';
-  return `<div class="sti${k===cur?' on':''}" data-sk="${k}"><button class="sti-go" data-sk="${k}">${X.name}</button>${hasPl?`<button class="sti-pl${X.S.play?' on':''}" data-spl="${k}" title="Запуск / стоп секвенсора">${X.S.play?'■':'▶'}</button>`:''}</div>`}).join('');
+  return `<div class="sti${k===cur?' on':''}" data-sk="${k}"><button class="sti-go" data-sk="${k}"><span>${X.name}</span></button>${hasPl?`<button class="sti-pl${X.S.play?' on':''}" data-spl="${k}" title="Запуск / стоп секвенсора">${X.S.play?'■':'▶'}</button>`:''}</div>`}).join('');
  const presList=[...Object.keys(I.USER).map(k=>['u:'+k,k]),...Object.keys(I.PRESETS).map(k=>['f:'+k,k])];
  const presHtml=presList.map(([key,name])=>`<button data-pk="${esc(key)}" class="${key===I.pname&&!I.pmod?'on':''}">${esc(name)}</button>`).join('');
  const slots=stagePadSlots();
- const padsHtml=slots.map((s,idx)=>`<button class="stpad ${s.cls}" data-sp="${idx}"${s.tg?` data-tg="${esc(s.tg)}"`:''}${s.dn?` data-dn="${s.dn}"`:''}><span class="p-tag">${esc(s.tag)}</span><span class="p-lbl">${esc(s.lbl)}</span></button>`).join('');
+ const padsHtml=slots.map((s,idx)=>`<button class="stpad ${s.cls}" data-sp="${idx}"${s.tg?` data-tg="${esc(s.tg)}"`:''}${s.dn?` data-dn="${s.dn}"`:''}><span class="p-tag">${esc(s.tag)}<i></i></span><span class="p-lbl">${esc(s.lbl)}</span></button>`).join('');
  const knobIds=stageKnobIds();
  const knobsHtml=knobIds.map(id=>{const O=own(id),ccs=Object.keys(O.MAP).filter(c=>O.MAP[c]===id);
   return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${esc(ctlMeta(id))}</div><div class="cc">${ccs.length?'CC '+ccs.join(', '):''}</div></div>`}).join('');
@@ -2084,10 +2093,10 @@ function buildStage(){const sp=$('#stagePage');if(!sp)return;
  const mixHtml=mixKeys.map(k=>{const id='fxV_'+k,nm=k==='loop'?'Лупер':INST[k].name;
   return `<div class="ctl vf" data-id="${id}" title="Громкость: ${nm}"><div class="vfad"><div class="vfill"></div><div class="vcap"></div><i class="gh"></i></div><div class="lab">${nm}</div></div>`}).join('');
  sp.innerHTML=
-  `<section class="stcard st-inst"><h3>Инструменты и пресеты <small>${esc(I.name)}</small></h3><div class="st-insts">${instHtml}</div><div class="st-pres">${presHtml}</div></section>`+
+  `<div class="st-left"><section class="stcard st-inst"><h3>Инструменты и пресеты <small>${esc(I.name)}</small></h3><div class="st-insts">${instHtml}</div><div class="st-pres">${presHtml}</div></section>`+
+  `<section class="stcard st-knobs"><h3>Главные ручки <small>привязанные к Panda MINI + ключевые</small></h3><div class="st-knobs">${knobsHtml}</div></section></div>`+
   `<section class="stcard st-pads"><h3>Пэды <small>${padDrOn?'10-й канал → Ритм':'привязки и барабаны'}</small></h3><div class="st-pads">${padsHtml}</div></section>`+
-  `<section class="stcard st-knobs"><h3>Главные ручки <small>привязанные к Panda MINI + ключевые</small></h3><div class="st-knobs">${knobsHtml}</div></section>`+
-  `<section class="stcard st-mix"><h3>Микшер и Лупер</h3><div class="st-mix">${mixHtml}</div><div class="st-loop"><button id="stLpAct">● Запись</button><button id="stLpStop">■ Стоп</button><button id="stLpUndo">↩ Отмена</button><button id="stLpMet">Метроном</button><div class="st-lpb"><span class="mlpbar"><i id="stLpPos"></i></span><small id="stLpSt">пусто</small></div><button id="stLpPage">Дорожки</button></div></section>`;
+  `<section class="stcard st-mix"><h3>Микшер и Лупер</h3><div class="st-mix-grid">${mixHtml}</div><div class="st-loop"><button id="stLpAct">● Запись</button><button id="stLpStop">■ Стоп</button><button id="stLpUndo">↩ Отмена</button><button id="stLpMet">Метроном</button><div class="st-lpb"><span class="mlpbar"><i id="stLpPos"></i></span><small id="stLpSt">пусто</small></div><button id="stLpPage">Дорожки</button></div></section>`;
  sp.querySelectorAll('.ctl[data-id]').forEach(e=>{stageEls[e.dataset.id]=e;syncCtlEl(e,e.dataset.id)});
  if(lpLast)loopUI(lpLast);else{$('#stLpMet').classList.toggle('on',loopMet())}}
 $('#stagePage').addEventListener('click',async e=>{
