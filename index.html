@@ -164,33 +164,33 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 #kbTog.on{background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 76%,#000));color:var(--accInk);border-color:var(--acc);box-shadow:inset 0 1px 0 #fff4}
 #kbTog.on::before{background:var(--accInk);opacity:.8}
 #octDn,#octUp{min-height:36px;min-width:36px;padding:0;font-size:17px;border-radius:8px}
-#pickBtn.on,#padDrBtn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+#pickBtn.on,#padDrBtn.on,#smpPadBtn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 @media(max-width:600px){h1{font-size:24px}.ctl{width:70px}.ctl.f{width:70px}.dial{width:48px;height:48px}.fad{height:104px}}
 @media(prefers-reduced-motion:no-preference){.dial{transition:transform .04s linear}}
 
 /* ---- облик каждого инструмента (по мотивам оригиналов, без логотипов) ---- */
 /* Муг (Minimoog Model D): орех с текстурой, чёрная шагрень, ручки с металлическим колпачком, перекидные тумблеры */
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr){border-image:repeating-linear-gradient(90deg,#5b3218 0 4px,#714021 4px 9px,#4a2712 9px 12px) 26}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .faceplate{background:linear-gradient(#1b1a18,#10100f);border-bottom:2px solid #9d8b6c;box-shadow:inset 0 1px 0 #3a352c}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .fp-emb{background:linear-gradient(135deg,#2a2620,#111);border:1px solid #b89f74;color:#e7d7b9}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .fp-name{color:#f5efe2}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .fp-led{display:block;min-width:0;padding:4px 8px;font-size:11px;letter-spacing:.12em;color:#ff8b7d;border-color:#2a1916;background:#1c0705;box-shadow:0 0 10px #ff3b2244,inset 0 0 6px #000}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .lcd{display:block;background:#151412;color:#e8dfc9;border-color:#3a352c;min-height:36px;padding:5px 10px;font-size:12px}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .dial{background:radial-gradient(circle at 42% 35%,#e4e7ec 0%,#a9afb8 28%,#717680 35%,#1a1a1a 38%,#090909 68%);border:0;
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp){border-image:repeating-linear-gradient(90deg,#5b3218 0 4px,#714021 4px 9px,#4a2712 9px 12px) 26}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .faceplate{background:linear-gradient(#1b1a18,#10100f);border-bottom:2px solid #9d8b6c;box-shadow:inset 0 1px 0 #3a352c}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .fp-emb{background:linear-gradient(135deg,#2a2620,#111);border:1px solid #b89f74;color:#e7d7b9}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .fp-name{color:#f5efe2}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .fp-led{display:block;min-width:0;padding:4px 8px;font-size:11px;letter-spacing:.12em;color:#ff8b7d;border-color:#2a1916;background:#1c0705;box-shadow:0 0 10px #ff3b2244,inset 0 0 6px #000}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .lcd{display:block;background:#151412;color:#e8dfc9;border-color:#3a352c;min-height:36px;padding:5px 10px;font-size:12px}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .dial{background:radial-gradient(circle at 42% 35%,#e4e7ec 0%,#a9afb8 28%,#717680 35%,#1a1a1a 38%,#090909 68%);border:0;
  box-shadow:0 0 0 4px #181818,0 0 0 5px #000,0 0 0 8px #101010,0 0 0 9px #4a4a4a,0 5px 12px #000}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .dial::after{background:#f5efe2;width:3.5px;height:19px;top:3px;z-index:2;box-shadow:0 0 2px #000}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .dial::before{content:'';position:absolute;inset:-14px;border-radius:50%;pointer-events:none;
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .dial::after{background:#f5efe2;width:3.5px;height:19px;top:3px;z-index:2;box-shadow:0 0 2px #000}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .dial::before{content:'';position:absolute;inset:-14px;border-radius:50%;pointer-events:none;
  background:repeating-conic-gradient(from -135deg,#cfc8b8 0 1.3deg,transparent 1.3deg 27deg);
  -webkit-mask:radial-gradient(circle,transparent 39px,#000 40px 42px,transparent 43px);mask:radial-gradient(circle,transparent 39px,#000 40px 42px,transparent 43px)}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .ctl.k{width:86px;padding-top:12px;gap:14px}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .sec{border-color:#3a3a3a;background:linear-gradient(#171717,#121212)}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .sec h2{font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e9e3d3;
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .ctl.k{width:86px;padding-top:12px;gap:14px}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .sec{border-color:#3a3a3a;background:linear-gradient(#171717,#121212)}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .sec h2{font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e9e3d3;
  border-bottom:2px solid #b89f74;padding-bottom:4px;text-align:center}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .seg button{background:linear-gradient(#3461a6,#1d3862);color:#e6eefb;border:2px solid #070c14;border-radius:4px;box-shadow:inset 0 -7px 0 #142745,inset 0 1px 0 #ffffff2a,0 3px 5px #0009}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel .seg button.on{background:linear-gradient(#faf4e6,#dad0ba);color:#111;border-color:#786a50;box-shadow:inset 0 6px 0 #c7bca3,inset 0 -2px 0 #fff,0 2px 4px #0008}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel [data-id=lfoD] .seg button:not(.on),.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) #panel [data-id=rel] .seg button:not(.on){background:linear-gradient(#c75c2b,#8a3914);color:#fff2eb;box-shadow:inset 0 -7px 0 #5e2409,inset 0 1px 0 #ffffff2a,0 3px 5px #0009}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .kbar{background:linear-gradient(#cfd2d6,#9ea3a9 50%,#c4c7cc);color:#111;border-top:2px solid #555}
-.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr) .kbar span{color:#222}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .seg button{background:linear-gradient(#3461a6,#1d3862);color:#e6eefb;border:2px solid #070c14;border-radius:4px;box-shadow:inset 0 -7px 0 #142745,inset 0 1px 0 #ffffff2a,0 3px 5px #0009}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel .seg button.on{background:linear-gradient(#faf4e6,#dad0ba);color:#111;border-color:#786a50;box-shadow:inset 0 6px 0 #c7bca3,inset 0 -2px 0 #fff,0 2px 4px #0008}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel [data-id=lfoD] .seg button:not(.on),.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) #panel [data-id=rel] .seg button:not(.on){background:linear-gradient(#c75c2b,#8a3914);color:#fff2eb;box-shadow:inset 0 -7px 0 #5e2409,inset 0 1px 0 #ffffff2a,0 3px 5px #0009}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .kbar{background:linear-gradient(#cfd2d6,#9ea3a9 50%,#c4c7cc);color:#111;border-top:2px solid #555}
+.case:not(.juno):not(.ryk):not(.fm):not(.vir):not(.eth):not(.tb):not(.dr):not(.smp) .kbar span{color:#222}
 
 /* Юнона (Juno-106 / Juno-60): ореховые щёчки + графитовая панель, цветные полосы секций, шкалы у фейдеров, LED-дисплей */
 .case.juno{--wood:#5c361e;--panel:#1e2024;--acc:#ff5e36;--accInk:#2a0800;--hot:#ffd04a;--felt:#2b1714}
@@ -608,11 +608,36 @@ h1 small{display:none}
 .st-lpb{flex:1 1 130px;display:flex;align-items:center;gap:8px;min-width:140px}
 .st-lpb .mlpbar{flex:1 1 auto;height:9px}
 .st-lpb small{font-size:13px;color:#dbe3f5;white-space:nowrap}
+
+.case.smp{--wood:#2b2b2d;--panel:#1c1c1e;--ink:#f1f1ee;--dim:#a9a9a4;--acc:#ff4b4b;--accInk:#fff;--hot:#ff7a3a;--felt:#232325}
+.smp .faceplate{background:linear-gradient(#2a2a2c,#18181a);border-bottom:2px solid #ff4b4b55}
+.smp .fp-emb{background:#111;border:1px solid #555;color:#eee}.smp .fp-name{color:#f4f4f0}
+.smp #panel{background:linear-gradient(#202022,#161618)}
+.smp #panel .sec{border-color:#3a3a3d;background:linear-gradient(#1f1f21,#19191b)}
+.smp #panel .sec h2{font:700 13px 'Exo 2',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ff6a6a}
+.smp .dial{background:radial-gradient(circle at 40% 32%,#4a4a4e,#141416 70%);border:2px solid #050505;box-shadow:0 3px 8px #000b}
+.smp .dial::after{background:#ff4b4b}
+.smp #panel .seg button{background:linear-gradient(#3a3a3e,#26262a);color:#e8e8e4;border:1px solid #111;border-radius:5px}
+.smp #panel .seg button.on{background:linear-gradient(#ff5d5d,#d93434);color:#fff;border-color:#ff8a8a}
+.smp .top,.smp .kbar{background:#151517}
+#sw button[data-k=smp]{font-family:'Exo 2',sans-serif;font-weight:800;letter-spacing:.04em}
+.smpsec .smp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px}
+.smpad{aspect-ratio:1.35;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:8px 10px;border-radius:9px;border:2px solid #0b0b0b;
+ background:linear-gradient(#e9e9e4,#c9c9c2);color:#1a1a1a;box-shadow:inset 0 -5px 0 #0002,0 3px 6px #000a;text-align:left;touch-action:none;user-select:none;min-height:70px}
+.smpad b{font-size:11px;opacity:.6}.smpad span{font-weight:700;font-size:13px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.smpad small{font-size:10px;opacity:.6}
+.smpad.empty{background:linear-gradient(#77777a,#5c5c60);color:#ddd}.smpad.sel{outline:3px solid #ff4b4b;outline-offset:2px}
+.smpad.hit{background:linear-gradient(#ff8080,#ff4b4b);color:#fff;box-shadow:0 0 18px #ff4b4baa}
+.smp-ed{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.smp-ed canvas{width:100%;height:84px;background:#0d0d0f;border-radius:8px;border:1px solid #333}
+.smp-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.smp-tools button{min-height:38px;padding:0 12px}
+.smp-tools button.rec{background:#d22;color:#fff;animation:lpw .6s steps(2) infinite}.smp-tools small{opacity:.75;font-size:12px}
+.smp-hint{font-size:11px;opacity:.6;margin-top:8px}
+.stpad.smp .p-lbl{color:#ff6a6a}
 </style></head><body>
 <div class="case" id="root">
  <div class="top">
-  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.51</span>
-  <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swStage" data-tg="stage:view" title="Упрощённый режим для живой игры и выступления">Сцена</button></div></div>
+  <h1 id="title">Муг</h1><span class="ver" style="font-size:10px;opacity:.5">в.52</span>
+  <div class="sw" id="sw" role="group" aria-label="Инструмент"><div class="swi"><button data-k="moog">Муг</button><div class="ctl hv" data-id="fxV_moog" title="Громкость: Муг"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="juno">Юнона</button><div class="ctl hv" data-id="fxV_juno" title="Громкость: Юнона"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="ryk">Рык</button><div class="ctl hv" data-id="fxV_ryk" title="Громкость: Рык"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="fm">Кристалл</button><div class="ctl hv" data-id="fxV_fm" title="Громкость: Кристалл"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="vir">Вихрь</button><div class="ctl hv" data-id="fxV_vir" title="Громкость: Вихрь"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="eth">Эфир</button><div class="ctl hv" data-id="fxV_eth" title="Громкость: Эфир"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="tb">Кислота</button><div class="ctl hv" data-id="fxV_tb" title="Громкость: Кислота"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="dr">Ритм</button><div class="ctl hv" data-id="fxV_dr" title="Громкость: Ритм"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button data-k="smp">Сэмплер</button><div class="ctl hv" data-id="fxV_smp" title="Громкость: Сэмплер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swLoop" data-tg="loop:view">Лупер</button><div class="ctl hv" data-id="fxV_loop" title="Громкость: Лупер"><div class="hb"><div class="hf"></div><i class="gh"></i></div><div class="cc"></div></div></div><div class="swi"><button id="swStage" data-tg="stage:view" title="Упрощённый режим для живой игры и выступления">Сцена</button></div></div>
   <button class="pb" data-tg="pre:-1" aria-label="Предыдущий пресет">◀</button><select id="preset" aria-label="Пресет"><option value="">Пресет…</option></select><button class="pb" data-tg="pre:1" aria-label="Следующий пресет">▶</button>
   <button id="saveBtn">Сохранить</button>
   <button id="go">Включить звук и MIDI</button>
@@ -649,7 +674,7 @@ h1 small{display:none}
   <div class="cfgsec">
    <h3>Управление Panda MINI</h3>
    <button class="cfgtog" id="pickBtn" title="Подхват ручек: не дёргать звук после смены пресета, пока ручка не дойдёт до значения на экране"><span>Подхват ручек</span><span class="swpill">ВЫКЛ</span></button>
-   <button class="cfgtog" id="padDrBtn" title="10-й MIDI-канал всегда играет барабаны Ритма поверх любого синта"><span>Пэды → Ритм</span><span class="swpill">ВЫКЛ</span></button>
+   <button class="cfgtog" id="padDrBtn" title="10-й MIDI-канал всегда играет барабаны Ритма поверх любого синта"><span>Пэды → Ритм</span><span class="swpill">ВЫКЛ</span></button><button class="cfgtog" id="smpPadBtn" title="10-й MIDI-канал играет пэды Сэмплера поверх любого синта"><span>Пэды → Сэмплер</span><span class="swpill">ВЫКЛ</span></button>
    <div class="cfgrow"><button id="learnBtn">Привязать ручки</button><button id="clearMap">Сбросить привязки</button></div>
   </div>
   <div class="cfgsec">
@@ -1174,6 +1199,47 @@ class Dr extends AudioWorkletProcessor{
 registerProcessor('dr',Dr);
 
 // ---- лупер: пишет общий звук, крутит по кругу, накладывает слои; по тактам, если играют Кислота/Ритм ----
+class Smp extends AudioWorkletProcessor{
+ constructor(){super();this.b=new Array(8).fill(null);this.v=[];this.p={sl:[],vol:.8,key:0};
+  this.port.onmessage=e=>{const m=e.data;
+   if(m.t==='p')this.p=m.p;
+   else if(m.t==='buf'){this.b[m.i]=m.L&&m.L.length?{L:m.L,R:m.R||m.L,sr:m.sr||sampleRate,n:m.L.length}:null;for(const x of this.v)if(x.s===m.i)x.k=1}
+   else if(m.t==='on')this.start(this.p.key|0,m.n,m.v,m.n,false);
+   else if(m.t==='off'){for(const x of this.v)if(x.n===m.n)x.g=0}
+   else if(m.t==='pad'){for(const x of this.v)if(x.s===m.i&&x.pad)x.k=1;this.start(m.i,60,m.v,-1-m.i,true)}
+   else if(m.t==='poff'){for(const x of this.v)if(x.n===-1-m.i)x.g=0}
+   else if(m.t==='all'){for(const x of this.v)x.k=1}}}
+ start(i,note,vel,n,pad){const B=this.b[i],q=this.p.sl[i];if(!B||!q)return;
+  if(this.v.length>=24)this.v[0].k=1;if(this.v.length>=32)this.v.shift();
+  let s0=Math.floor(Math.min(q.st,q.en)*B.n),s1=Math.floor(Math.max(q.st,q.en)*B.n);s1=Math.min(B.n,Math.max(s0+64,s1));s0=Math.max(0,Math.min(s0,s1-2));
+  const semi=q.semi+(pad?0:note-60),rate=B.sr/sampleRate*Math.pow(2,semi/12),g=Math.pow((vel||100)/127,1.2);
+  this.v.push({s:i,B,pos:q.rev?s1-1.001:s0,dir:q.rev?-1:1,rate,s0,s1,env:0,g:1,k:0,n,vel:g,pad,l1:0,b1:0,l2:0,b2:0})}
+ process(ins,outs){const oL=outs[0][0],oR=outs[0][1]||oL,n=oL.length;oL.fill(0);if(oR!==oL)oR.fill(0);
+  const vol=this.p.vol,kf=Math.exp(-1/(.004*sampleRate)),fd=.003*sampleRate;
+  for(let j=this.v.length-1;j>=0;j--){const x=this.v[j],q=this.p.sl[x.s];if(!q){this.v.splice(j,1);continue}
+   const B=x.B,L=B.L,R=B.R,att=1/Math.max(1,q.att*sampleRate),rel=Math.exp(-1/Math.max(1,q.rel*sampleRate)),gain=q.vol*x.vel*vol;
+   const fo=q.fo,f=fo?0:Math.min(.95,2*Math.sin(Math.PI*Math.min(.24,q.fhz/sampleRate))),dmp=1.3,lp=q.mode===2;
+   let dead=false,p=x.pos;const dir=x.dir,rt=x.rate*dir,s0=x.s0,e1=x.s1-1;
+   for(let i=0;i<n;i++){
+    if(dir>0){if(p>=e1){if(lp)p=s0+(p-e1);else{dead=true;break}}}else{if(p<=s0){if(lp)p=e1-(s0-p);else{dead=true;break}}}
+    if(x.k){x.env*=kf;if(x.env<1e-4){dead=true;break}}
+    else if(x.g||q.mode===0){x.env+=att;if(x.env>1)x.env=1}
+    else{x.env*=rel;if(x.env<1e-4){dead=true;break}}
+    const ip=p|0,fr=p-ip,i2=ip+1<B.n?ip+1:ip;let a=L[ip]+(L[i2]-L[ip])*fr,b=R[ip]+(R[i2]-R[ip])*fr;
+    let e=x.env*gain;if(!lp){const rem=(dir>0?e1-p:p-s0)/x.rate;if(rem<fd)e*=rem/fd}
+    if(!fo){x.l1+=f*x.b1;x.b1+=f*(a-x.l1-dmp*x.b1);a=x.l1;x.l2+=f*x.b2;x.b2+=f*(b-x.l2-dmp*x.b2);b=x.l2}
+    oL[i]+=a*e;oR[i]+=b*e;p+=rt}
+   x.pos=p;if(dead)this.v.splice(j,1)}
+  return true}}
+registerProcessor('smp',Smp);
+class SmpRec extends AudioWorkletProcessor{
+ constructor(){super();this.on=false;this.L=new Float32Array(4096);this.R=new Float32Array(4096);this.k=0;
+  this.port.onmessage=e=>{if(e.data.t==='go'){this.on=true;this.k=0}else if(e.data.t==='end'){this.flush();this.on=false;this.port.postMessage({t:'done'})}}}
+ flush(){if(this.k){this.port.postMessage({t:'ch',L:this.L.slice(0,this.k),R:this.R.slice(0,this.k)});this.k=0}}
+ process(ins,outs){if(!this.on)return true;const a=ins[0],l=a&&a[0],r=a&&(a[1]||a[0]),n=l?l.length:128;
+  for(let i=0;i<n;i++){this.L[this.k]=l?l[i]:0;this.R[this.k]=r?r[i]:0;if(++this.k>=4096)this.flush()}
+  return true}}
+registerProcessor('smprec',SmpRec);
 class Loop extends AudioWorkletProcessor{
  constructor(){super();this.L=null;this.R=null;this.P0=null;this.max=Math.round(sampleRate*64);this.len=0;this.pos=0;this.mode='idle';this.wait=null;this.vol=1;this.cnt=0;
   this.tr=[];this.cur=-1;this.tid=0;this.spare=null;this.sg=0;
@@ -1422,7 +1488,16 @@ const INST={
   PRESETS:{},
   params:S=>{drNorm(S);const R=[[.12,1.4],[.015,.09],[.06,.45],[.08,.6],[.1,.9],[.1,.8],[.02,.16],[.15,1.2]],a=[],t=[],d=[];
    for(let i=0;i<8;i++){a.push(S['lv'+i]*S['lv'+i]*1.78);t.push(Math.pow(2,(S['tn'+i]-.5)*1.6));d.push(R[i][0]+(R[i][1]-R[i][0])*S['dc'+i]*S['dc'+i])}
-   return{play:S.play,bank:S.bank,banks:S.banks,bpm:60+S.bpm*140,swing:S.swing*.4,accA:S.accA,drive:S.drive,vol:S.vol,lv:a,tn:t,dc:d,seq:S.seq||[]}}}
+   return{play:S.play,bank:S.bank,banks:S.banks,bpm:60+S.bpm*140,swing:S.swing*.4,accA:S.accA,drive:S.drive,vol:S.vol,lv:a,tn:t,dc:d,seq:S.seq||[]}}},
+ smp:{name:'Сэмплер',sub:'8 пэдов со своими звуками: запись с микрофона или с синтов, файлы, игра по клавишам',ui:'k',
+  SEC:[
+   ['Выбранный пэд',[[['slot','Пэд',['1','2','3','4','5','6','7','8']],['smode','Режим',['Целиком','Пока держу','Петля']],['srev','Назад',['Выкл','Вкл']]],
+     [['sv','Громк. пэда'],['sp','Тон'],['sc','Фильтр'],['sa','Атака'],['sr','Затухание'],['ss','Начало'],['se','Конец']]]],
+   ['Общее',[[['vol','Громкость']]]]],
+  DEF:{slot:0,smode:0,srev:0,sv:.8,sp:.5,sc:1,sa:0,sr:.3,ss:0,se:1,vol:.8,slots:null},
+  PRESETS:{'Обычный':{}},
+  params:S=>{smpSync(S);return{vol:1.5625*S.vol*S.vol,key:S.slot|0,sl:S.slots.map(q=>({vol:1.5625*q.sv*q.sv,semi:Math.round((q.sp-.5)*48),st:q.ss,en:q.se,
+   att:.001+q.sa*q.sa*2,rel:.01+q.sr*q.sr*4,fhz:40*Math.pow(2,q.sc*9),fo:q.sc>.985,rev:!!q.srev,mode:q.smode|0}))}}}
 };
 const NOTE_L={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
 function pat(str){const out=str.trim().split(/\s+/).map(t=>{if(t==='.')return[0,0,0,0,0];
@@ -1460,7 +1535,7 @@ const FXI={ui:'k',OPTS:{fxOn:OO,fxDistOn:OO,fxFiltOn:OO,fxDly:OO,fxRev:OO,fxComp
   fxChord:['Нет','Мажор','Минор','Септ','Квинта','Октава'],fxArp:['Нет','↑','↓','↑↓','?'],fxRate:['1/8','1/16','1/32'],fxAOct:['1','2','3'],fxMod:['Вибрато','Фильтр','Оба']},
  GRP:[[['fxOn','Эффекты','T']],[['fxDistOn','Дисторшн','T'],['fxDist','Сила']],[['fxFiltOn','Фильтр','T'],['fxCut','Срез'],['fxRes','Резонанс']],
   [['fxDly','Делей','T'],['fxTime','Время'],['fxFb','Повторы'],['fxMix','Громкость']],[['fxRev','Ревер','T'],['fxRevSize','Размер'],['fxRevMix','Громкость']],[['fxCompOn','Компрессор','T'],['fxComp','Сжатие']]],
- DEF:{fxOn:1,fxDistOn:1,fxDist:0,fxFiltOn:1,fxCut:1,fxRes:0,fxDly:0,fxTime:.35,fxFb:.4,fxMix:.35,fxRev:0,fxRevSize:.4,fxRevMix:.3,fxCompOn:0,fxComp:.4,fxChord:0,fxArp:0,fxRate:1,fxAOct:0,fxATempo:.55,fxMod:0,fxV_loop:.8,fxV_moog:.8,fxV_juno:.8,fxV_ryk:.8,fxV_fm:.8,fxV_vir:.8,fxV_eth:.8,fxV_tb:.8,fxV_dr:.8}};
+ DEF:{fxOn:1,fxDistOn:1,fxDist:0,fxFiltOn:1,fxCut:1,fxRes:0,fxDly:0,fxTime:.35,fxFb:.4,fxMix:.35,fxRev:0,fxRevSize:.4,fxRevMix:.3,fxCompOn:0,fxComp:.4,fxChord:0,fxArp:0,fxRate:1,fxAOct:0,fxATempo:.55,fxMod:0,fxV_loop:.8,fxV_moog:.8,fxV_juno:.8,fxV_ryk:.8,fxV_fm:.8,fxV_vir:.8,fxV_eth:.8,fxV_tb:.8,fxV_dr:.8,fxV_smp:.8}};
 FXI.S=Object.assign({},FXI.DEF);FXI.MAP={};
 try{Object.assign(FXI.S,JSON.parse(localStorage.getItem('fx.S')||'{}'));FXI.MAP=JSON.parse(localStorage.getItem('fx.map')||'{}')}catch(e){}
 const own=id=>id.startsWith('fx')?FXI:I;
@@ -1492,8 +1567,11 @@ const ctlHTML=(c,ui=I.ui)=>{const[id,lab,opts]=c;
  if(ui==='f')return `<div class="ctl f" data-id="${id}"><div class="fad"><div class="cap"></div><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`;
  return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${lhtml}</div><div class="cc"></div></div>`};
 let els={},stageEls={};
-let learn=false,armed=null,pickupOn=true,padDrOn=false;
-try{pickupOn=localStorage.getItem('synth.pickup')!=='0';padDrOn=localStorage.getItem('synth.paddr')==='1'}catch(_){}
+let learn=false,armed=null,pickupOn=true,padDrOn=false,smpPadOn=false;
+const SMP_KEYS=['sv','sp','sc','sa','sr','ss','se','smode','srev'],SMP_DEF={sv:.8,sp:.5,sc:1,sa:0,sr:.3,ss:0,se:1,smode:0,srev:0};
+const smpBufs=new Array(8).fill(null);let smpDBp=null,smpRec=null,smpRecN=null,smpSel=-1;
+
+try{pickupOn=localStorage.getItem('synth.pickup')!=='0';padDrOn=localStorage.getItem('synth.paddr')==='1';smpPadOn=localStorage.getItem('synth.padsmp')==='1'}catch(_){}
 const ccPrev={},ccCaught=new Set(),ccZeroSeen={},ccTrigAt={},ccGhost={};
 const GM_DR={35:36,36:36,37:37,38:38,39:39,40:38,41:41,42:42,43:41,44:42,45:41,46:46,47:47,48:47,49:46,50:47};
 function fmtVal(O,id,v){
@@ -1599,6 +1677,7 @@ const EMBLEMS={
  fm:'<svg viewBox="0 0 40 28" width="38" height="26"><rect x="4" y="4" width="12" height="8" rx="1.5" fill="#c95d63"/><rect x="24" y="4" width="12" height="8" rx="1.5" fill="#c95d63"/><rect x="4" y="16" width="12" height="8" rx="1.5" fill="#48d6be"/><rect x="24" y="16" width="12" height="8" rx="1.5" fill="#48d6be"/><path d="M10 12 V16 M30 12 V16 M16 20 H24" stroke="#ffe9a8" stroke-width="1.6"/></svg>',
  vir:'<svg viewBox="0 0 40 28" width="38" height="26"><path d="M4 14 C10 3, 18 25, 24 14 C28 6, 33 18, 37 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 18 C11 8, 19 26, 26 15 C30 9, 34 20, 37 15" fill="none" stroke="#ff5c66" stroke-width="1.6" stroke-linecap="round"/></svg>',
  eth:'<svg viewBox="0 0 40 28" width="38" height="26"><path d="M16 5 A9 9 0 1 0 16 23 A7 7 0 1 1 16 5Z" fill="#f3c669"/><path d="M19 15 Q24 6 28 15 T37 13" fill="none" stroke="#b892ff" stroke-width="2" stroke-linecap="round"/></svg>',
+ smp:'<svg viewBox="0 0 40 28" width="38" height="26"><g fill="#d9d9d4"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="12" y="3" width="7" height="9" rx="1.5"/><rect x="21" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="9" rx="1.5"/><rect x="12" y="15" width="7" height="9" rx="1.5"/><rect x="21" y="15" width="7" height="9" rx="1.5"/></g><rect x="30" y="3" width="7" height="9" rx="1.5" fill="#ff4b4b"/><rect x="30" y="15" width="7" height="9" rx="1.5" fill="#d9d9d4"/></svg>',
  tb:'<svg viewBox="0 0 40 28" width="38" height="26"><path d="M3 22 H11 L17 5 L22 22 L28 13 L37 22" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="5" r="2.2" fill="#4aa3ff"/></svg>',
  dr:'<svg viewBox="0 0 40 28" width="38" height="26"><rect x="3" y="6" width="7" height="16" rx="1.5" fill="#c8331f"/><rect x="12" y="6" width="7" height="16" rx="1.5" fill="#e87a1e"/><rect x="21" y="6" width="7" height="16" rx="1.5" fill="#e8c41e"/><rect x="30" y="6" width="7" height="16" rx="1.5" fill="#ece8dc"/></svg>'
 };
@@ -1608,8 +1687,8 @@ const FM_ALGS=[
  '<svg viewBox="0 0 86 38"><g fill="#c95d63" stroke="#0d0b0a"><rect x="6" y="4" width="16" height="11" rx="2"/><rect x="28" y="4" width="16" height="11" rx="2"/><rect x="50" y="4" width="16" height="11" rx="2"/></g><rect x="28" y="22" width="16" height="11" rx="2" fill="#48d6be" stroke="#0d0b0a"/><path d="M14 15V18H58V15M36 15V22M44 27H74" fill="none" stroke="#ffe9a8" stroke-width="1.5"/><g font-family="monospace" font-size="9" font-weight="700" fill="#111" text-anchor="middle"><text x="14" y="13">4</text><text x="36" y="13">3</text><text x="58" y="13">2</text><text x="36" y="31">1</text></g></svg>',
  '<svg viewBox="0 0 96 38"><g fill="#48d6be" stroke="#0d0b0a"><rect x="4" y="11" width="16" height="12" rx="2"/><rect x="25" y="11" width="16" height="12" rx="2"/><rect x="46" y="11" width="16" height="12" rx="2"/><rect x="67" y="11" width="16" height="12" rx="2"/></g><path d="M12 23V30H90M33 23V30M54 23V30M75 23V30" fill="none" stroke="#ffe9a8" stroke-width="1.5"/><g font-family="monospace" font-size="9" font-weight="700" fill="#111" text-anchor="middle"><text x="12" y="20">4</text><text x="33" y="20">3</text><text x="54" y="20">2</text><text x="75" y="20">1</text></g></svg>'
 ];
-const FP_TAG={moog:' · MODEL D',juno:' · 106',fm:' · DX',vir:' · VIRUS',ryk:' · SUPERSAW',eth:' · HYBRIDA',tb:' · 303',dr:' · 808'};
-const SCOPE_COL={moog:'#5eead4',juno:'#ff6a3d',fm:'#7ce872',vir:'#ff4c42',ryk:'#ffaa33',eth:'#f3c669',tb:'#ff7a1a',dr:'#ff5a1f'};
+const FP_TAG={smp:' · MPC',moog:' · MODEL D',juno:' · 106',fm:' · DX',vir:' · VIRUS',ryk:' · SUPERSAW',eth:' · HYBRIDA',tb:' · 303',dr:' · 808'};
+const SCOPE_COL={smp:'#ff4b4b',moog:'#5eead4',juno:'#ff6a3d',fm:'#7ce872',vir:'#ff4c42',ryk:'#ffaa33',eth:'#f3c669',tb:'#ff7a1a',dr:'#ff5a1f'};
 const scopeBuf=new Float32Array(256);let scopeRaf=0,scopeQuiet=0;
 function scopeDraw(live=false){
  const cv=$('#fpScope');if(!cv)return;
@@ -1667,8 +1746,8 @@ function build(){
  panel.innerHTML=I.SEC.map(([t,rows])=>`<section class="sec"><h2>${t}</h2>${rows.map(r=>`<div class="row">${r.map(c=>typeof c==='string'?`<div class="rl">${c}</div>`:ctlHTML(c)).join('')}</div>`).join('')}</section>`).join('');
  els={};document.querySelectorAll('#fx .ctl,#sw .ctl,#playc .ctl,#panel .ctl').forEach(e=>els[e.dataset.id]=e);
  Object.keys(els).forEach(show);showCC();
- root.classList.toggle('juno',cur==='juno');root.classList.toggle('ryk',cur==='ryk');root.classList.toggle('fm',cur==='fm');root.classList.toggle('vir',cur==='vir');root.classList.toggle('eth',cur==='eth');root.classList.toggle('tb',cur==='tb');root.classList.toggle('dr',cur==='dr');
- drawSeq();
+ root.classList.toggle('juno',cur==='juno');root.classList.toggle('ryk',cur==='ryk');root.classList.toggle('fm',cur==='fm');root.classList.toggle('vir',cur==='vir');root.classList.toggle('eth',cur==='eth');root.classList.toggle('tb',cur==='tb');root.classList.toggle('dr',cur==='dr');root.classList.toggle('smp',cur==='smp');
+ drawSeq();drawSmp();
  $('#title').innerHTML=`${I.name} <small>${I.sub}</small>`;document.title=I.name+' — синтезатор';
  drawPre();updateFaceplate();
  $('#sw').querySelectorAll('button[data-k]').forEach(b=>{const on=b.dataset.k===cur&&!root.classList.contains('stv')&&!root.classList.contains('lpv');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1685,12 +1764,13 @@ function drawPre(){if(I.pname&&!preVals(I.pname))I.pname='';const nm=I.pname,mod
   (users.length?`<optgroup label="Мои">${users.map(k=>opt('u:'+k,k)).join('')}</optgroup><optgroup label="Готовые">`:'')+
   Object.keys(I.PRESETS).map(k=>opt('f:'+k,k)).join('')+(users.length?'</optgroup>':'')}
 function loadPre(key){const v=preVals(key);if(!v)return;I.S=clone(Object.assign({},I.DEF,v));I.pname=key;I.pmod=false;dropSynthCatch();
- Object.keys(els).forEach(show);send();link(cur,'bpm');save();drawPre();drawSeq();updateFaceplate();syncStageMeta();lcd('ПРЕСЕТ\n'+key.slice(2))}
+ Object.keys(els).forEach(show);send();link(cur,'bpm');save();drawPre();drawSeq();drawSmp();updateFaceplate();syncStageMeta();lcd('ПРЕСЕТ\n'+key.slice(2))}
 function link(k,id){if(id!=='bpm'||(k!=='tb'&&k!=='dr'))return;const o=k==='tb'?'dr':'tb',O=INST[o];
  O.S.bpm=INST[k].S.bpm;if(nodes[o])nodes[o].port.postMessage({t:'p',p:O.params(O.S)});
  try{localStorage.setItem(o+'.S',JSON.stringify(O.S))}catch(e){}if(cur===o&&els.bpm)show('bpm')}
-const set=(id,v)=>{const O=own(id);O.S[id]=O.OPTS[id]?v:Math.max(0,Math.min(1,v));show(id);if(id==='fxATempo'&&loopN)loopN.port.postMessage({t:'abpm',v:60+O.S[id]*140});if(O===FXI)applyFx();else{send();link(cur,id)}
- if(O===I&&id!=='play'&&id!=='bank'&&I.pname&&!I.pmod){I.pmod=true;drawPre();syncStageMeta()}save();if(cur==='dr'&&id==='bank')drawSeq();
+const set=(id,v)=>{const O=own(id);if(O===I&&cur==='smp'&&id==='slot'&&v!==I.S.slot)smpSwap(v);O.S[id]=O.OPTS[id]?v:Math.max(0,Math.min(1,v));show(id);if(id==='fxATempo'&&loopN)loopN.port.postMessage({t:'abpm',v:60+O.S[id]*140});if(O===FXI)applyFx();else{send();link(cur,id)}
+ if(O===I&&cur==='smp')smpUI();
+ if(O===I&&id!=='play'&&id!=='bank'&&id!=='slot'&&I.pname&&!I.pmod){I.pmod=true;drawPre();syncStageMeta()}save();if(cur==='dr'&&id==='bank')drawSeq();
  if(id==='play')syncStageMeta();
  if(cur==='fm'&&id==='alg')$('#fmAlg').innerHTML=FM_ALGS[(I.S.alg|0)%4];
  if(cur==='dr'&&(id==='bpm'||id==='bank'))updateFaceplate();
@@ -1765,6 +1845,7 @@ async function start(){
      nodes[k]={port:{postMessage:m=>proc.port.onmessage({data:m})},sp}}
    }
    for(const k in INST)nodes[k].port.postMessage({t:'p',p:INST[k].params(INST[k].S)});
+   smpPushAll();
    try{await ctx.resume()}catch(_){}
    const liveUI=()=>{const on=ctx&&ctx.state==='running';$('#go').classList.toggle('live',on);$('#go').textContent=on?'Звук включён':'Включить звук';if(on&&midiAcc)midiNamesUI()};
    ctx.onstatechange=liveUI;liveUI();setTimeout(bufUI,300);
@@ -1816,7 +1897,7 @@ function noteOff(n){const p=pendingNotes.get(n);if(p){p.up=true;light(n,false);r
  if(cur==='moog'){const i=stack.indexOf(n);if(i>=0)stack.splice(i,1);if(!nd)return;
   if(stack.length)nd.port.postMessage({t:'on',n:stack[stack.length-1],r:false});else nd.port.postMessage({t:'off'})}
  else if(nd)nd.port.postMessage({t:'off',n})}
-function allOff(){stack.length=0;
+function allOff(){stack.length=0;if(nodes.smp)nodes.smp.port.postMessage({t:'all'});
  if(nodes.moog)nodes.moog.port.postMessage({t:'off'});
  if(nodes.juno){nodes.juno.port.postMessage({t:'sus',on:false});nodes.juno.port.postMessage({t:'all'})}
  if(nodes.ryk)nodes.ryk.port.postMessage({t:'all'})
@@ -1844,9 +1925,10 @@ function onMsg(e){midiPulse();const[s,a,b=0]=e.data,t=s&0xf0;
   if(learn&&padTarget()){padLearn(nk);return}
   if(PAD[nk]){padRun(PAD[nk]);flashStagePad(PAD[nk]);return}
   if(!ctx||ctx.state!=='running'){midiNamesUI();return}
+  if(ch===10&&nodes.smp&&(cur==='smp'||smpPadOn)){smpHit(smpPadIdx(a),b);return}
   if(padDrOn&&ch===10&&nodes.dr){const dn=GM_DR[a]??a;nodes.dr.port.postMessage({t:'on',n:dn,v:b});mon.textContent='ритм-пэд '+a;scopeWake();flashStagePad('dr:'+dn);return}
   playIn(a,b)}
- else if(t===0x80||(t===0x90&&b===0)){if(padDrOn&&ch===10&&!PAD[nk])return;if(!PAD[nk])playOut(a)}
+ else if(t===0x80||(t===0x90&&b===0)){if(ch===10&&!PAD[nk]&&nodes.smp&&(cur==='smp'||smpPadOn)){smpPadOff(smpPadIdx(a));return}if(padDrOn&&ch===10&&!PAD[nk])return;if(!PAD[nk])playOut(a)}
  else if(t===0xC0){const vals=[...pre.options].map(o=>o.value).filter(Boolean);
   if(vals.length){loadPre(vals[a%vals.length]);mon.textContent='программа '+(a+1)}}
  else if(t===0xE0){bend=((b<<7|a)-8192)/8192*2;send();mon.textContent='питч '+bend.toFixed(2)}
@@ -1905,7 +1987,7 @@ $('#recBtn').onclick=async()=>{const b=$('#recBtn');
   const ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm';dl(new Blob(parts,{type}),'synth_'+stamp()+'.'+ext);lcd('ЗАПИСЬ\nсохранена')};
  rec.start(1000);recT=Date.now();b.classList.add('on');
  const tick=()=>{const s=Math.floor((Date.now()-recT)/1000);b.textContent='■ Стоп '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};tick();recI=setInterval(tick,500)};
-const KEYRX=/^(moog|juno|ryk|fm|vir|eth|tb|dr|fx|pad|synth|audio|loop)\./;
+const KEYRX=/^(moog|juno|ryk|fm|vir|eth|tb|dr|smp|fx|pad|synth|audio|loop)\./;
 $('#expBtn').onclick=()=>{const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEYRX.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
  save();dl(new Blob([JSON.stringify({app:'sint4e',v:1,data},null,1)],{type:'application/json'}),'synth-settings_'+stamp()+'.json');lcd('НАСТРОЙКИ\nсохранены в файл')};
 $('#impBtn').onclick=()=>$('#impFile').click();
@@ -2039,6 +2121,93 @@ $('#lpTracks').addEventListener('click',e=>{const b=e.target.closest('button');i
  if(b.classList.contains('mu'))loopN.port.postMessage({t:'tm',id,v:!row.classList.contains('muted')});
  else if(b.classList.contains('dl'))loopN.port.postMessage({t:'tdel',id})});
 
+
+// ---- сэмплер: пэды, запись, файлы, хранение ----
+function smpSync(S){if(!Array.isArray(S.slots)||S.slots.length!==8)S.slots=[...Array(8)].map(()=>Object.assign({},SMP_DEF));
+ const q=S.slots[S.slot|0];for(const k of SMP_KEYS)q[k]=S[k]??SMP_DEF[k]}
+function smpSwap(nv){const S=INST.smp.S;smpSync(S);const q=Object.assign({},SMP_DEF,S.slots[nv]);for(const k of SMP_KEYS)S[k]=q[k];
+ if(cur==='smp')SMP_KEYS.forEach(k=>show(k))}
+function smpPadIdx(a){return a>=48&&a<56?a-48:((a%8)+8)%8}
+function smpName(i){const b=smpBufs[i];return b?b.name:''}
+async function smpHit(i,v){if(!ctx)await start();if(!nodes.smp)return;nodes.smp.port.postMessage({t:'pad',i,v:v||110});scopeWake();flashStagePad('smp:'+i);
+ const el=document.querySelector(`#smpsec .smpad[data-i="${i}"]`);if(el){el.classList.add('hit');clearTimeout(el._ht);el._ht=setTimeout(()=>el.classList.remove('hit'),140)}
+ if(cur==='smp'&&(INST.smp.S.slot|0)!==i)set('slot',i)}
+function smpPadOff(i){if(nodes.smp)nodes.smp.port.postMessage({t:'poff',i})}
+function smpPush(i){const b=smpBufs[i];if(!nodes.smp)return;nodes.smp.port.postMessage(b?{t:'buf',i,L:b.L,R:b.R,sr:b.sr}:{t:'buf',i,L:null})}
+function smpPushAll(){for(let i=0;i<8;i++)smpPush(i)}
+function smpDB(){if(!smpDBp)smpDBp=new Promise((res,rej)=>{const q=indexedDB.open('sint4e-smp',1);q.onupgradeneeded=()=>q.result.createObjectStore('smp');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});return smpDBp}
+async function smpStore(i){try{const db=await smpDB();const st=db.transaction('smp','readwrite').objectStore('smp');if(smpBufs[i])st.put(smpBufs[i],i);else st.put(null,i)}catch(e){}}
+async function smpLoadAll(){let got=[];try{const db=await smpDB();got=await Promise.all([...Array(8)].map((_,i)=>new Promise(res=>{const q=db.transaction('smp').objectStore('smp').get(i);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})))}catch(e){}
+ let init=false;try{init=localStorage.getItem('smp.init')==='1'}catch(_){}
+ for(let i=0;i<8;i++){const g=got[i];if(g&&g.L)smpBufs[i]=g;else if(!init&&g===undefined){smpBufs[i]=smpFactory(i);smpStore(i)}}
+ try{localStorage.setItem('smp.init','1')}catch(_){}
+ smpPushAll();if(cur==='smp')smpUI();if(root.classList.contains('stv'))buildStage()}
+function smpSet(i,b){smpBufs[i]=b;smpPush(i);smpStore(i);if(cur==='smp')smpUI();if(root.classList.contains('stv'))buildStage()}
+// заводские звуки: синтезируются один раз, потом лежат в хранилище как обычные сэмплы
+function smpFactory(i){const sr=48000,names=['Бочка','Малый','Хлопок','Хэт','Откр. хэт','Аккорд','Бас','Колокол'],lens=[.5,.3,.35,.09,.45,.9,.7,1.6];
+ const n=Math.round(lens[i]*sr),L=new Float32Array(n);let ph=0,lp=0,hp=0,s1=0,seed=12345+i*777;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x3fffffff-1};
+ for(let k=0;k<n;k++){const t=k/sr;let v=0;
+  if(i===0){const f=45+110*Math.exp(-t*28);ph+=2*Math.PI*f/sr;v=Math.sin(ph)*Math.exp(-t*7)*1.1+(t<.004?rnd()*.3:0)}
+  else if(i===1){ph+=2*Math.PI*190/sr;const nz=rnd();hp=nz-lp;lp+=.35*(nz-lp);v=Math.sin(ph)*Math.exp(-t*25)*.6+hp*Math.exp(-t*14)*.7}
+  else if(i===2){const nz=rnd();lp+=.5*(nz-lp);const bp=nz-lp;let e=0;for(const o of[0,.011,.022])if(t>=o)e=Math.max(e,Math.exp(-(t-o)*90));e=Math.max(e,t>.022?Math.exp(-(t-.022)*12)*.55:0);v=bp*e*1.4}
+  else if(i===3||i===4){const nz=rnd();lp+=.6*(nz-lp);v=(nz-lp)*Math.exp(-t*(i===3?60:7))*.8}
+  else if(i===5){for(const m of[0,3,7,10]){const f=261.63*Math.pow(2,m/12);v+=((t*f*1.003)%1)*2-1+((t*f*.997)%1)*2-1}lp+=(.04+.25*Math.exp(-t*6))*(v-lp);v=lp*.16*Math.min(1,t*200)*Math.exp(-t*2.2)}
+  else if(i===6){const f=65.41;ph+=2*Math.PI*f/sr;const sw=((t*f)%1)*2-1;lp+=(.03+.2*Math.exp(-t*9))*(sw-lp);v=(Math.sin(ph)*.7+lp*.6)*Math.min(1,t*300)*Math.exp(-t*2.5)}
+  else{const f=523.25;v=Math.sin(2*Math.PI*f*t+2.2*Math.exp(-t*3)*Math.sin(2*Math.PI*f*3.5*t))*Math.exp(-t*2.6)*.55}
+  L[k]=Math.max(-1,Math.min(1,v))}
+ return{L,R:L,sr,name:names[i]}}
+// запись: микрофон или выход всех синтов
+async function smpRecStart(src){if(smpRec){smpRecStop();return}
+ if(!ctx)await start();if(!ctx||awMode!=='AW'){smpStatus('Запись сэмплов не работает в этом режиме браузера');return}
+ const i=INST.smp.S.slot|0;let inNode=fx.mk,stream=null;
+ if(src==='mic'){try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){smpStatus('Нет доступа к микрофону: разреши его браузеру и попробуй снова');return}inNode=ctx.createMediaStreamSource(stream)}
+ if(!smpRecN){smpRecN=new AudioWorkletNode(ctx,'smprec',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});const z=ctx.createGain();z.gain.value=0;smpRecN.connect(z);z.connect(ctx.destination);
+  smpRecN.port.onmessage=e=>{const d=e.data,R=smpRec;if(!R)return;if(d.t==='ch'){R.ch.push(d);R.n+=d.L.length;if(R.n>=ctx.sampleRate*20&&!R.stop)smpRecStop()}else if(d.t==='done')smpRecDone()}}
+ inNode.connect(smpRecN);smpRec={i,src,ch:[],n:0,stream,inNode,t0:Date.now(),stop:false};smpRecN.port.postMessage({t:'go'});
+ smpRec.tm=setInterval(()=>smpUI(),250);smpUI()}
+function smpRecStop(){const R=smpRec;if(!R||R.stop)return;R.stop=true;smpRecN.port.postMessage({t:'end'})}
+function smpRecDone(){const R=smpRec;smpRec=null;if(!R)return;clearInterval(R.tm);try{R.inNode.disconnect(smpRecN)}catch(_){}if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
+ const n=R.n,L=new Float32Array(n),Rr=new Float32Array(n);let o=0;for(const c of R.ch){L.set(c.L,o);Rr.set(c.R,o);o+=c.L.length}
+ let pk=0;for(let k=0;k<n;k++){const m=Math.max(Math.abs(L[k]),Math.abs(Rr[k]));if(m>pk)pk=m}
+ if(pk<.003){smpStatus('Тишина: ничего не записалось');smpUI();return}
+ const th=Math.max(.003,pk*.04),sr=ctx.sampleRate;let a=0,b=n-1;
+ while(a<n&&Math.abs(L[a])<th&&Math.abs(Rr[a])<th)a++;while(b>a&&Math.abs(L[b])<th&&Math.abs(Rr[b])<th)b--;
+ a=Math.max(0,a-Math.round(sr*.005));b=Math.min(n,b+Math.round(sr*.08));const g=.95/pk,Lo=L.slice(a,b),Ro=Rr.slice(a,b);for(let k=0;k<Lo.length;k++){Lo[k]*=g;Ro[k]*=g}
+ smpSet(R.i,{L:Lo,R:Ro,sr,name:R.src==='mic'?'Микрофон':'С синтов'});smpStatus('Записано '+(Lo.length/sr).toFixed(1)+' с на пэд '+(R.i+1))}
+async function smpFile(f){if(!f)return;if(!ctx)await start();if(!ctx)return;const i=INST.smp.S.slot|0;smpStatus('Читаю файл…');
+ try{const ab=await ctx.decodeAudioData(await f.arrayBuffer());const n=Math.min(ab.length,Math.round(ab.sampleRate*30));
+  const L=ab.getChannelData(0).slice(0,n),R=ab.numberOfChannels>1?ab.getChannelData(1).slice(0,n):L;
+  smpSet(i,{L,R,sr:ab.sampleRate,name:f.name.replace(/\.[^.]+$/,'').slice(0,24)});smpStatus('Файл на пэде '+(i+1)+(ab.length>n?' (обрезан до 30 с)':''))}
+ catch(e){smpStatus('Этот файл не открылся. Подойдут WAV, MP3, OGG, M4A.')}}
+function smpStatus(t){const e=$('#smpSt');if(e)e.textContent=t}
+function drawSmp(){const old=$('#smpsec');if(old)old.remove();if(cur!=='smp')return;
+ const sec=document.createElement('section');sec.className='sec smpsec';sec.id='smpsec';
+ sec.innerHTML=`<h2>Пэды</h2><div class="smp-grid">${[...Array(8)].map((_,i)=>`<button class="smpad" data-i="${i}"><b>${i+1}</b><span></span><small></small></button>`).join('')}</div>`+
+  `<div class="smp-ed"><canvas id="smpWave"></canvas><div class="smp-tools"><button id="smpMic" title="Записать с микрофона планшета на выбранный пэд">● Микрофон</button><button id="smpSyn" title="Записать то, что сейчас играют синты, на выбранный пэд">● С синтов</button><button id="smpFile">Файл…</button><button id="smpClr">✕ Очистить</button><input type="file" id="smpFileIn" accept="audio/*" hidden><small id="smpSt"></small></div></div>`+
+  `<div class="smp-hint">Пэды Panda играют эти звуки, пока открыт Сэмплер (а с «Пэды → Сэмплер» в настройках — всегда). Клавиши играют выбранный пэд по нотам: нота До 4-й октавы звучит как записано.</div>`;
+ panel.prepend(sec);smpUI()}
+function smpUI(){const sec=$('#smpsec');if(!sec||cur!=='smp')return;const S=INST.smp.S,sl=S.slot|0;
+ sec.querySelectorAll('.smpad').forEach(b=>{const i=+b.dataset.i,B=smpBufs[i];b.classList.toggle('sel',i===sl);b.classList.toggle('empty',!B);
+  b.querySelector('span').textContent=B?B.name:'пусто';b.querySelector('small').textContent=B?(B.L.length/B.sr).toFixed(1)+' с':''});
+ const R=smpRec,mic=$('#smpMic'),syn=$('#smpSyn');
+ mic.textContent=R&&R.src==='mic'?'■ Стоп '+((Date.now()-R.t0)/1000).toFixed(1)+' с':'● Микрофон';syn.textContent=R&&R.src==='syn'?'■ Стоп '+((Date.now()-R.t0)/1000).toFixed(1)+' с':'● С синтов';
+ mic.classList.toggle('rec',!!(R&&R.src==='mic'));syn.classList.toggle('rec',!!(R&&R.src==='syn'));
+ const cv=$('#smpWave'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const dp=devicePixelRatio||1;
+ if(cv.width!==Math.round(w*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,h);
+ const B=smpBufs[sl];if(!B){c.fillStyle='#fff6';c.font='13px sans-serif';c.fillText('Пэд '+(sl+1)+' пуст: запиши звук или загрузи файл',12,h/2+4);return}
+ const st=Math.min(S.ss,S.se),en=Math.max(S.ss,S.se),n=B.L.length;
+ c.fillStyle='#0006';c.fillRect(0,0,st*w,h);c.fillRect(en*w,0,w-en*w,h);
+ c.fillStyle=S.srev?'#ffb44b':'#ff5a5a';for(let x=0;x<w;x++){const a=Math.floor(x*n/w),b=Math.max(a+1,Math.floor((x+1)*n/w));let m=0;for(let k=a;k<b;k+=Math.max(1,(b-a)>>5)){const v=Math.abs(B.L[k]);if(v>m)m=v}const y=Math.min(1,m)*h*.46;c.fillRect(x,h/2-y,1,Math.max(1,y*2))}
+ c.fillStyle='#fff';c.fillRect(Math.round(st*w),0,2,h);c.fillRect(Math.round(en*w)-2,0,2,h)}
+panel.addEventListener('pointerdown',e=>{const b=e.target.closest('.smpad');if(!b||learn)return;e.preventDefault();const i=+b.dataset.i;smpSel=i;smpHit(i,110);
+ const up=()=>{smpPadOff(i);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+panel.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(!id)return;
+ if(id==='smpMic')smpRecStart('mic');else if(id==='smpSyn')smpRecStart('syn');else if(id==='smpFile')$('#smpFileIn').click();
+ else if(id==='smpClr'){const i=INST.smp.S.slot|0;if(smpBufs[i]){smpSet(i,null);smpStatus('Пэд '+(i+1)+' очищен')}}});
+panel.addEventListener('change',e=>{if(e.target.id==='smpFileIn'){smpFile(e.target.files[0]);e.target.value=''}});
+addEventListener('resize',()=>smpUI());
+smpLoadAll();
+
 // ---- режим «Сцена» (живое выступление) ----
 const STAGE_KNOBS={
  moog:['cut','res','cont','glide','fxMix','fxRevMix'],
@@ -2048,7 +2217,8 @@ const STAGE_KNOBS={
  vir:['c1','res','fenv','sat','width','fxRevMix'],
  eth:['fold','pluck','bow','str','shimmer','fxRevMix'],
  tb:['cut','res','env','dec','drive','bpm'],
- dr:['bpm','swing','accA','drive','dc0','fxMix']
+ dr:['bpm','swing','accA','drive','dc0','fxMix'],
+ smp:['sv','sp','sc','ss','se','vol']
 };
 const ST_DRUMS=[[36,'Бочка'],[38,'Малый'],[39,'Хлопок'],[42,'Закр. хэт'],[46,'Откр. хэт'],[41,'Том низ'],[47,'Том выс'],[37,'Римшот']];
 function ctlMeta(id){
@@ -2072,6 +2242,7 @@ function stageKnobIds(){
 function stagePadSlots(){
  const slots=[];
  for(const k in PAD){if(slots.length>=8)break;slots.push({key:k,tag:padLabel(k),lbl:tgLabel(PAD[k]),tg:PAD[k],cls:'map'})}
+ if(smpPadOn){return[...Array(8)].map((_,i)=>({tag:'Сэмпл',lbl:smpName(i)||'пусто',sm:i,cls:'smp'}))}
  let di=0;
  while(slots.length<8&&di<ST_DRUMS.length){const[dn,dl]=ST_DRUMS[di++];slots.push({tag:'Барабан',lbl:dl,dn,cls:'dr'})}
  return slots}
@@ -2081,7 +2252,7 @@ function syncStageMeta(){if(!root.classList.contains('stv'))return;
  document.querySelectorAll('#stagePage .st-pres button').forEach(b=>b.classList.toggle('on',b.dataset.pk===I.pname&&!I.pmod))}
 function flashStagePad(hit){if(!root.classList.contains('stv'))return;
  document.querySelectorAll('#stagePage .stpad').forEach(b=>{
-  const ok=(b.dataset.tg&&b.dataset.tg===hit)||(b.dataset.dn&&'dr:'+b.dataset.dn===hit);
+  const ok=(b.dataset.tg&&b.dataset.tg===hit)||(b.dataset.dn&&'dr:'+b.dataset.dn===hit)||(b.dataset.sm!=null&&'smp:'+b.dataset.sm===hit);
   if(ok){b.classList.add('hit');clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('hit'),150)}})}
 function buildStage(){const sp=$('#stagePage');if(!sp)return;
  stageEls={};
@@ -2090,7 +2261,7 @@ function buildStage(){const sp=$('#stagePage');if(!sp)return;
  const presList=[...Object.keys(I.USER).map(k=>['u:'+k,k]),...Object.keys(I.PRESETS).map(k=>['f:'+k,k])];
  const presHtml=presList.map(([key,name])=>`<button data-pk="${esc(key)}" class="${key===I.pname&&!I.pmod?'on':''}">${esc(name)}</button>`).join('');
  const slots=stagePadSlots();
- const padsHtml=slots.map((s,idx)=>`<div class="stpad-cell"><div class="p-silk"><span>PAD ${idx+1}</span><small>${esc(s.tag)}</small></div><button class="stpad ${s.cls}" data-sp="${idx}"${s.tg?` data-tg="${esc(s.tg)}"`:''}${s.dn?` data-dn="${s.dn}"`:''}><span class="p-led"></span><span class="p-lbl">${esc(s.lbl)}</span></button></div>`).join('');
+ const padsHtml=slots.map((s,idx)=>`<div class="stpad-cell"><div class="p-silk"><span>PAD ${idx+1}</span><small>${esc(s.tag)}</small></div><button class="stpad ${s.cls}" data-sp="${idx}"${s.tg?` data-tg="${esc(s.tg)}"`:''}${s.dn?` data-dn="${s.dn}"`:''}${s.sm!=null?` data-sm="${s.sm}"`:''}><span class="p-led"></span><span class="p-lbl">${esc(s.lbl)}</span></button></div>`).join('');
  const knobIds=stageKnobIds();
  const knobsHtml=knobIds.map(id=>{const O=own(id),ccs=Object.keys(O.MAP).filter(c=>O.MAP[c]===id);
   return `<div class="ctl k" data-id="${id}"><div class="dial"><i class="gh"></i></div><div class="lab">${esc(ctlMeta(id))}</div><div class="cc">${ccs.length?'CC '+ccs.join(', '):''}</div></div>`}).join('');
@@ -2100,7 +2271,7 @@ function buildStage(){const sp=$('#stagePage');if(!sp)return;
  sp.innerHTML=
   `<div class="st-left"><section class="stcard st-inst"><h3>Инструменты и пресеты <small>${esc(I.name)}</small></h3><div class="st-insts">${instHtml}</div><div class="st-pres">${presHtml}</div></section>`+
   `<section class="stcard st-knobs"><h3>Главные ручки <small>привязанные к Panda MINI + ключевые</small></h3><div class="st-knobs">${knobsHtml}</div></section></div>`+
-  `<section class="stcard st-pads-card"><h3>Пэды <small>${padDrOn?'10-й канал → Ритм':'привязки и барабаны'}</small></h3><div class="st-pads-chassis"><div class="st-pads-brand"><span>WORLDE · PANDA MINI</span><small>8 PADS (2×4)</small></div><div class="st-pads-grid">${padsHtml}</div></div></section>`+
+  `<section class="stcard st-pads-card"><h3>Пэды <small>${smpPadOn?'10-й канал → Сэмплер':padDrOn?'10-й канал → Ритм':'привязки и барабаны'}</small></h3><div class="st-pads-chassis"><div class="st-pads-brand"><span>WORLDE · PANDA MINI</span><small>8 PADS (2×4)</small></div><div class="st-pads-grid">${padsHtml}</div></div></section>`+
   `<section class="stcard st-mix"><h3>Микшер и Лупер</h3><div class="st-mix-grid">${mixHtml}</div><div class="st-loop"><button id="stLpAct">● Запись</button><button id="stLpStop">■ Стоп</button><button id="stLpUndo">↩ Отмена</button><button id="stLpMet">Метроном</button><div class="st-lpb"><span class="mlpbar"><i id="stLpPos"></i></span><small id="stLpSt">пусто</small></div><button id="stLpPage">Дорожки</button></div></section>`;
  sp.querySelectorAll('.ctl[data-id]').forEach(e=>{stageEls[e.dataset.id]=e;syncCtlEl(e,e.dataset.id)});
  if(lpLast)loopUI(lpLast);else{$('#stLpMet').classList.toggle('on',loopMet())}}
@@ -2110,6 +2281,7 @@ $('#stagePage').addEventListener('click',async e=>{
  const pk=e.target.closest('.st-pres button');if(pk){loadPre(pk.dataset.pk);return}
  const pd=e.target.closest('.stpad');if(pd){
   if(pd.dataset.tg){padRun(pd.dataset.tg);flashStagePad(pd.dataset.tg)}
+  else if(pd.dataset.sm!=null){smpHit(+pd.dataset.sm,110)}
   else if(pd.dataset.dn){if(!ctx)await start();if(nodes.dr){nodes.dr.port.postMessage({t:'on',n:+pd.dataset.dn,v:110});scopeWake()}flashStagePad('dr:'+pd.dataset.dn)}
   return}
  if(e.target.closest('#stLpAct')){$('#mlpAct').click();return}
@@ -2157,13 +2329,15 @@ const setLearn=on=>{learn=on;root.classList.toggle('learn',on);$('#learnBtn').cl
  $('#learnBtn').textContent=on?'Готово':'Привязать ручки';if(on){openCfg(false);stageView(false)}if(!on)disarm()};
 $('#learnBtn').onclick=()=>setLearn(!learn);
 $('#learnDone').onclick=()=>setLearn(false);
-const pickBtn=$('#pickBtn'),padDrBtn=$('#padDrBtn');
+const pickBtn=$('#pickBtn'),padDrBtn=$('#padDrBtn'),smpPadBtn=$('#smpPadBtn');
 const syncTopBtns=()=>{
  pickBtn.classList.toggle('on',pickupOn);pickBtn.querySelector('.swpill').textContent=pickupOn?'ВКЛ':'ВЫКЛ';
- padDrBtn.classList.toggle('on',padDrOn);padDrBtn.querySelector('.swpill').textContent=padDrOn?'ВКЛ':'ВЫКЛ'};
+ padDrBtn.classList.toggle('on',padDrOn);padDrBtn.querySelector('.swpill').textContent=padDrOn?'ВКЛ':'ВЫКЛ';
+ smpPadBtn.classList.toggle('on',smpPadOn);smpPadBtn.querySelector('.swpill').textContent=smpPadOn?'ВКЛ':'ВЫКЛ'};
 syncTopBtns();
 pickBtn.onclick=()=>{pickupOn=!pickupOn;ccCaught.clear();for(const k in ccGhost)delete ccGhost[k];Object.keys(els).forEach(syncGhost);try{localStorage.setItem('synth.pickup',pickupOn?'1':'0')}catch(_){}syncTopBtns()};
-padDrBtn.onclick=()=>{padDrOn=!padDrOn;try{localStorage.setItem('synth.paddr',padDrOn?'1':'0')}catch(_){}syncTopBtns();if(root.classList.contains('stv'))buildStage()};
+smpPadBtn.onclick=()=>{smpPadOn=!smpPadOn;if(smpPadOn)padDrOn=false;try{localStorage.setItem('synth.padsmp',smpPadOn?'1':'0');localStorage.setItem('synth.paddr',padDrOn?'1':'0')}catch(_){}syncTopBtns();if(root.classList.contains('stv'))buildStage()};
+padDrBtn.onclick=()=>{padDrOn=!padDrOn;if(padDrOn)smpPadOn=false;try{localStorage.setItem('synth.paddr',padDrOn?'1':'0');localStorage.setItem('synth.padsmp',smpPadOn?'1':'0')}catch(_){}syncTopBtns();if(root.classList.contains('stv'))buildStage()};
 const clearAllMaps=()=>{I.MAP={};FXI.MAP={};PAD={};savePad();showCC();save()};
 $('#clearMap').onclick=clearAllMaps;$('#hintClear').onclick=clearAllMaps;
 pre.onchange=()=>{if(pre.value)loadPre(pre.value)};
