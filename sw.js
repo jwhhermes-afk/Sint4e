@@ -1,6 +1,6 @@
 // Хранит страницу в планшете, чтобы она открывалась без интернета.
 // Когда интернет есть, берёт свежую версию с сайта и обновляет сохранённую.
-const C='sint-v51';
+const C='sint-v52';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(
  caches.open(C).then(c=>Promise.all(CORE.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r)}).catch(()=>null)))).then(()=>self.skipWaiting())
